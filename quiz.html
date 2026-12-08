@@ -13,7 +13,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كويزات الميد · محارب</title>
+<title>كويزات · ملخصات محارب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
@@ -232,7 +232,7 @@ function applyLang(){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
   document.querySelectorAll("[data-t]").forEach(el=>{const v=S[L][el.dataset.t];if(typeof v==="string")el.textContent=v});if(typeof QUIZ!=="undefined"&&QUIZ.sub){const el=document.querySelector('[data-t="sub"]');if(el)el.textContent=QUIZ.sub[L]}
   if(!QUIZ)return;
-  document.title=t("quiz")+" "+QUIZ.code+" · محارب";
+  document.title=t("quiz")+" "+QUIZ.code+" · ملخصات محارب";
   const bk=$("back");bk.href="./#"+QUIZ.id;bk.textContent=(L==="ar"?"→ ":"← ")+QUIZ.code;
   if(!$("setup").hidden)drawSetup();
   if(!$("play").hidden){const q=list[i];$("tag").innerHTML=TOPICS[q.t]+(q.k==="tf"?t("tf"):"");if(answered)drawEx()}
