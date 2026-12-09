@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}
   var ok = /^[a-z0-9]+\/(ar|en)\/[a-z0-9-]+\.pdf$/.test(f);
   if (!ok) { msg.innerHTML = T.bad + '<br><a href="index.html">' + T.home + "</a>"; dl.style.display = "none"; return; }
   var course = f.split("/")[0];
-  back.href = "index.html#" + course;
+  back.href = "index.html#" + course; back.addEventListener("click", function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} });
   back.addEventListener("click", function(e){ if (history.length > 1 && document.referrer.indexOf(location.host) >= 0) { e.preventDefault(); history.back(); } });
   dl.href = f; var parts = f.split("/"); dl.setAttribute("download", parts[0].toUpperCase() + "-" + parts[2].replace(".pdf", "") + "-" + parts[1] + ".pdf");
   document.getElementById("title").textContent = name || f.split("/").pop().replace(".pdf", "");

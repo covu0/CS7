@@ -104,7 +104,7 @@ html[lang="en"] .ex,html[lang="en"] .lbl,html[lang="en"] .miss h3{text-align:lef
 <body>
 <div class="wrap">
 <div class="topbar"><a class="crumb" id="back" href="./"></a><div class="lang"><button data-l="ar">عربي</button><button data-l="en">English</button></div></div>
-<div class="head"><div class="lab">MIDTERM QUIZ</div><h1><span data-t="quiz"></span> <em id="hcode"></em></h1><p data-t="sub"></p></div>
+<div class="head"><div class="lab">QUIZ</div><h1><span data-t="quiz"></span> <em id="hcode"></em></h1><p data-t="sub"></p></div>
 
 <section id="setup" class="box">
 <p class="lbl" data-t="topics"></p>
@@ -233,7 +233,7 @@ function applyLang(){
   document.querySelectorAll("[data-t]").forEach(el=>{const v=S[L][el.dataset.t];if(typeof v==="string")el.textContent=v});if(typeof QUIZ!=="undefined"&&QUIZ.sub){const el=document.querySelector('[data-t="sub"]');if(el)el.textContent=QUIZ.sub[L]}
   if(!QUIZ)return;
   document.title=t("quiz")+" "+QUIZ.code+" · ملخصات محارب";
-  const bk=$("back");bk.href="./#"+QUIZ.id;bk.textContent=(L==="ar"?"→ ":"← ")+QUIZ.code;
+  const bk=$("back");bk.href="./#"+(new URLSearchParams(location.search).get("m")==="fin"?"fin":"mid")+":"+QUIZ.id;bk.textContent=(L==="ar"?"→ ":"← ")+QUIZ.code;
   if(!$("setup").hidden)drawSetup();
   if(!$("play").hidden){const q=list[i];$("tag").innerHTML=TOPICS[q.t]+(q.k==="tf"?t("tf"):"");if(answered)drawEx()}
   if(!$("done").hidden)renderDone();
