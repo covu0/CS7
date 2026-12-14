@@ -142,15 +142,20 @@ const SEC = {
  sum:{ico:"book", ar:"الملخصات", en:"Summaries", d:{ar:"شرح كل محاضرة في ملف لحالها", en:"Each lecture explained in its own file"}},
  pra:{ico:"pen", ar:"التدريبات", en:"Practice", d:{ar:"واجبات واختبار تجريبي، والحل في ملف منفصل", en:"Homework and a mock exam, with solutions in separate files"}},
  exa:{ico:"file", ar:"الميدات السابقة", en:"Past midterms", d:{ar:"ميدات للتدريب، وتحليل وش يتكرر", en:"Midterms to practice on, and what repeats"}},
- fsum:{ico:"book", ar:"ملخصات الفاينل", en:"Final summaries", d:{ar:"محاضرات ما بعد الميد، كل محاضرة في ملف", en:"Post-midterm lectures, one file each"}},
+ fsum:{ico:"book", ar:"ملخصات الفاينل", en:"Final summaries", d:{ar:"كل محاضرات منهج الفاينل، كل محاضرة في ملف", en:"Every lecture in the final scope, one file each"}},
  fpra:{ico:"pen", ar:"تدريبات الفاينل", en:"Final practice", d:{ar:"أمثلة السلايدات، والحل في ملف منفصل", en:"Slide examples, with solutions in a separate file"}},
  fexa:{ico:"file", ar:"الفاينلات السابقة", en:"Past finals", d:{ar:"فاينلات للتدريب، وتحليل وش يتكرر", en:"Finals to practice on, and what repeats"}}
 };
 const COURSES = [
- {id:"math317", code:"MATH317", quiz:"quiz.html?c=math317", quizD:{ar:"97 سؤال صح وخطأ على النظري، مع الشرح", en:"97 true/false questions on the theory, with explanations"}, fscope:{ar:"شامل: المحاضرات 1 إلى 9", en:"Comprehensive: lectures 1 to 9"}, ico:"num", fdate:"2027-01-07", ftime:"8:00", date:"2026-11-17", time:"12:15", name:{ar:"الطرق العددية", en:"Numerical Methods"},
+ {id:"math317", code:"MATH317", quiz:"quiz.html?c=math317", quizD:{ar:"97 سؤال صح وخطأ على النظري، مع الشرح", en:"97 true/false questions on the theory, with explanations"}, fscope:{ar:"المنهج: المحاضرات 2 إلى 9", en:"Scope: lectures 2 to 9"}, ico:"num", fdate:"2027-01-07", ftime:"8:00", date:"2026-11-17", time:"12:15", name:{ar:"الطرق العددية", en:"Numerical Methods"},
   scope:{ar:"نطاق الميد: المحاضرات 1 إلى 6", en:"Midterm scope: Lectures 1 to 6"},
   sections:[
    {k:"fsum", files:[
+    {f:"ch1-1-preliminary-remarks.pdf", t:"Chapter 1.1 · Preliminary Remarks", d:{ar:"الأخطاء، Rounding، Horner", en:"Errors, rounding, Horner"}},
+    {f:"ch1-2-taylor-series.pdf", t:"Chapter 1.2 · Taylor Series", d:{ar:"السلاسل، Complete Horner، الباقي", en:"Series, complete Horner, remainder"}},
+    {f:"ch2-floating-point.pdf", t:"Chapter 2 · Floating-Point", d:{ar:"Single و Double، التحويل إلى Hex", en:"Single and double, conversion to hex"}},
+    {f:"ch3-1-bisection.pdf", t:"Chapter 3.1 · Bisection Method", d:{ar:"Bisection و False Position", en:"Bisection and false position"}},
+    {f:"ch3-2-newton.pdf", t:"Chapter 3.2 · Newton's Method", d:{ar:"القانون، التقارب، متى نوقف", en:"Formula, convergence, stopping"}},
     {f:"ch4-1-interpolation.pdf", t:"Chapter 4.1 · Polynomial Interpolation", d:{ar:"Lagrange، Newton، Divided differences", en:"Lagrange, Newton, divided differences"}},
     {f:"ch5-1-lower-upper-sums.pdf", t:"Chapter 5.1 · Lower and Upper Sums", d:{ar:"mᵢ و Mᵢ، أفضل تقدير، كم n نحتاج", en:"mᵢ and Mᵢ, best estimate, how many n"}},
     {f:"ch5-2-trapezoid-rule.pdf", t:"Chapter 5.2 · Trapezoid Rule", d:{ar:"القانون، تحليل الخطأ، كم نقطة نحتاج", en:"Formula, error analysis, how many points"}}]},
@@ -181,6 +186,7 @@ const COURSES = [
   ]},
  {id:"cs342", code:"CS342", done:true, ico:"vis", fdate:"2027-01-06", ftime:"8:00", date:"2026-11-15", time:"11:00", name:{ar:"البرمجة المرئية", en:"Visual Programming"},
   scope:{ar:"نطاق الميد: Chapter 1 و Chapter 2 لين سلايد 53", en:"Midterm scope: Chapter 1 and Chapter 2 up to slide 53"},
+  fscope:{ar:"المنهج: Chapter 1 و 2 و 3 و 5، و Labs 1 إلى 6", en:"Scope: chapters 1, 2, 3 and 5, and labs 1 to 6"},
   sections:[
    {k:"fsum", files:[
     {f:"chapter-1-oop-exceptions.pdf", t:"Chapter 1 · OOP & Exceptions", d:{ar:"الكلاسات، الوراثة، Casting، Interfaces، Exceptions", en:"Classes, inheritance, casting, interfaces, exceptions"}},
@@ -206,7 +212,7 @@ const COURSES = [
     {f:"midterm-461.pdf", sol:"midterm-461-solutions.pdf", t:"Midterm 461", d:{ar:"بناء النافذة بس، على نطاق هالترم", en:"Building the window only, for this term\'s scope"}}]}
   ]},
  {id:"cs315", code:"CS315", done:true, quiz:"quiz.html?c=cs315", ico:"alg", fdate:"2027-01-04", ftime:"8:00", date:"2026-11-04", time:"11:00", name:{ar:"تحليل وتصميم الخوارزميات", en:"Algorithms Analysis & Design"},
-  scope:{ar:"نطاق الميد: المحاضرات 1 إلى 5", en:"Midterm scope: Lectures 1 to 5"}, fscope:{ar:"DP و Greedy و B-Trees و Fibonacci Heaps و Graphs و MST و Shortest Path و Network Flow", en:"DP, greedy, B-trees, Fibonacci heaps, graphs, MST, shortest paths and network flow"},
+  scope:{ar:"نطاق الميد: المحاضرات 1 إلى 5", en:"Midterm scope: Lectures 1 to 5"}, fscope:{ar:"المنهج: المحاضرات 4 إلى 12 و 14: DP و Greedy و B-Trees و Fibonacci Heaps و Graphs و MST و Shortest Paths و Network Flow", en:"Scope: lectures 4 to 12 and 14: DP, greedy, B-trees, Fibonacci heaps, graphs, MST, shortest paths and network flow"},
   sections:[
    {k:"fsum", files:[
     {f:"lecture-4-dynamic-programming.pdf", t:"Lecture 4 · Dynamic Programming", d:{ar:"Matrix chain، LCS، Fibonacci", en:"Matrix chain, LCS, Fibonacci"}},
@@ -240,7 +246,10 @@ const COURSES = [
   ]},
  {id:"cs341", code:"CS341", done:true, quiz:"quiz.html?c=cs341", ico:"cg", fdate:"2026-12-31", ftime:"10:30", date:"2026-11-02", time:"12:15", name:{ar:"الرسم بالحاسب", en:"Computer Graphics"},
   scope:{ar:"نطاق الميد: Introduction، Chapter 1، Chapter 2، Output Primitives لين DDA", en:"Midterm scope: Introduction, Chapter 1, Chapter 2, Output Primitives up to DDA"},
+  fscope:{ar:"المنهج: Chapter 1، Color Models، Output Primitives (Ch 4 و 5) بدون مسائل DDA، Geometric Transformations، Spline Curves لين سلايد 40", en:"Scope: chapter 1, color models, output primitives (ch 4 and 5) without DDA problems, geometric transformations, spline curves up to slide 40"},
   sections:[
+   {k:"fsum", files:[
+    {f:"chapter-1-graphics-systems.pdf", t:"Chapter 1 · Overview of Graphics Systems", d:{ar:"Random و Raster، CRT، Aspect ratio، LCD و Plasma", en:"Random and raster, CRT, aspect ratio, LCD and plasma"}}]},
    {k:"sum", files:[
     {f:"midterm-review.pdf", t:{ar:"مراجعة الميد", en:"Midterm Review"}, d:{ar:"كل اللي يجي في الميد في ملف واحد", en:"Everything the midterm asks, in one file"}},
     {f:"introduction.pdf", t:"Introduction", d:{ar:"التعريف، المهام الثلاث، الأهداف، التطبيقات", en:"Definition, the three tasks, goals, applications"}},
@@ -259,8 +268,10 @@ const COURSES = [
     {f:"midterm-451.pdf", sol:"midterm-451-solutions.pdf", t:"Midterm 451", d:{ar:"تدريب · 30 درجة", en:"Practice · 30 marks"}}]}
   ]},
  {id:"cs383", code:"CS383", done:true, quiz:"quiz.html?c=cs383", ico:"se", fdate:"2026-12-27", ftime:"1:00", date:"2026-10-27", time:"1:30", name:{ar:"هندسة البرمجيات", en:"Software Engineering"},
-  scope:{ar:"نطاق الميد: المحاضرات 1 إلى 8", en:"Midterm scope: Lectures 1 to 8"}, fscope:{ar:"مقالي: محاضرات 2 إلى 4، و 11 إلى 14، و 16 إلى 20", en:"Essay: lectures 2 to 4, 11 to 14 and 16 to 20"},
+  scope:{ar:"نطاق الميد: المحاضرات 1 إلى 8", en:"Midterm scope: Lectures 1 to 8"}, fscope:{ar:"المنهج: المحاضرات 3 و 4، و 11 إلى 14، و 16 إلى 20", en:"Scope: lectures 3 and 4, 11 to 14 and 16 to 20"},
   sections:[{k:"fsum", files:[
+    {f:"lecture-3-process-models.pdf", t:"Lecture 3 · Process Models (I)", d:{ar:"Waterfall، Incremental، Reuse", en:"Waterfall, incremental, reuse"}},
+    {f:"lecture-4-agile-scrum.pdf", t:"Lecture 4 · Agile & Scrum", d:{ar:"XP، حسابات الـ Sprint، اختيار النموذج", en:"XP, sprint calculations, choosing a model"}},
     {f:"lecture-9-software-architecture-1.pdf", t:"Lecture 9 · Software Architecture (I)", d:{ar:"الـ Patterns الستة، والـ NFR، ورسم الـ architecture من سيناريو بأربع أمثلة", en:"The six patterns, NFRs, and drawing an architecture from a scenario with four examples"}},
     {f:"lecture-10-software-architecture-2.pdf", t:"Lecture 10 · Software Architecture (II)", d:{ar:"SOA lifecycle، و Integration patterns، و Serialization و XML", en:"SOA lifecycle, integration patterns, serialization and XML"}},
     {f:"lecture-11-software-design-1.pdf", t:"Lecture 11 · Software Design (I)", d:{ar:"System modeling و Sequence diagram، مع التمارين وسؤال فاينل 471", en:"System modeling and sequence diagrams, with the exercises and the final 471 question"}},
@@ -294,8 +305,12 @@ const COURSES = [
     {f:"midterm-451.pdf", sol:"midterm-451-solutions.pdf", t:"Midterm 451", d:{ar:"تدريب · 20 درجة", en:"Practice · 20 marks"}}]}]},
  {id:"math329", code:"MATH329", done:true, quiz:"quiz.html?c=math329", ico:"or", fdate:"2026-12-29", ftime:"8:00", date:"2026-10-29", time:"11:00", name:{ar:"بحوث العمليات", en:"Operations Research"},
   scope:{ar:"نطاق الميد: المحاضرات 1 إلى 5 (لين Big-M)", en:"Midterm scope: Lectures 1 to 5 (up to Big-M)"},
+  fscope:{ar:"المنهج: المحاضرات 3 إلى 9: Simplex و Big M و Duality و Dual simplex و Transportation", en:"Scope: lectures 3 to 9: simplex, Big M, duality, dual simplex and transportation"},
   sections:[
    {k:"fsum", files:[
+    {f:"lecture-3-standard-form.pdf", t:"Lecture 3 · Standard Form", d:{ar:"Slack، Surplus، Basic solutions", en:"Slack, surplus, basic solutions"}},
+    {f:"lecture-4-simplex.pdf", t:"Lecture 4 · Simplex Method", d:{ar:"الجداول، Max و Min، الحالات الخاصة", en:"Tableaus, max and min, special cases"}},
+    {f:"lecture-5-big-m.pdf", t:"Lecture 5 · Big-M Method", d:{ar:"المتغيرات الاصطناعية، العقوبة M، ثلاث أمثلة", en:"Artificial variables, the penalty M, three examples"}},
     {f:"lecture-7-dual-simplex.pdf", t:"Lecture 7 · Dual Simplex Method", d:{ar:"متى نستخدمه، مين يطلع ومين يدخل، وأمثلة محلولة بالجداول", en:"When to use it, the leaving and entering rules, and solved tableau examples"}},
     {f:"lecture-8-transportation-model.pdf", t:"Lecture 8 · Transportation Model", d:{ar:"الموديل والجدول، والموازنة بـ Dummy، والـ Penalty والطرق الممنوعة، وكل أمثلة السلايد", en:"The model and tableau, balancing with dummies, penalties and blocked routes, and every slide example"}},
     {f:"lecture-9-transportation-algorithm.pdf", t:"Lecture 9 · Transportation Algorithm", d:{ar:"North-West Corner و Least-Cost و Vogel خطوة خطوة على نفس المثال", en:"North-West Corner, Least-Cost and Vogel step by step on one example"}}]},
