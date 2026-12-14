@@ -346,66 +346,69 @@ const tx = v => typeof v === "string" ? v : v[L];
 function days(d){ const t=new Date(); t.setHours(0,0,0,0); return Math.round((new Date(d+"T00:00:00")-t)/864e5); }
 function dm(d){ const p=d.split("-"); return (+p[2])+"/"+(+p[1]); }
 const count = c => c.sections.reduce((a,s)=>a+s.files.length,0);
-let MODE = "mid";
-const KS = {mid:["sum","pra","exa"], fin:["fsum","fpra","fexa"]};
-const cnt = (c, m) => c.sections.filter(s=>KS[m].includes(s.k)).reduce((a,s)=>a+s.files.length,0);
+const GROUPS = [["sum","fsum","sum"],["pra","fpra","pra"],["exa","fexa","exa"]];
 const MT = {
- ar:{mid:"الميد", fin:"الفاينل", midD:"ملخصات وتدريبات وميدات سابقة محلولة", finD:"ملخصات المنهج الجديد، وفاينلات سابقة محلولة، ووش يتكرر", pick:"وش تذاكر؟", done:"خلص", fdays:"يوم على أقرب فاينل", fexam:"الفاينل", fsoon:"التاريخ قريباً", back:"→ الرئيسية"},
- en:{mid:"Midterm", fin:"Final", midD:"Summaries, practice and solved past midterms", finD:"New-material summaries, solved past finals and what repeats", pick:"What are you studying for?", done:"Over", fdays:"days to the nearest final", fexam:"Final", fsoon:"Date coming soon", back:"← Home"}
+ ar:{done:"خلص", fdays:"يوم على أقرب فاينل", fexam:"الفاينل", fsoon:"التاريخ قريباً", back:"→ الرئيسية", rest:"ملفات الميد الباقية"},
+ en:{done:"Over", fdays:"days to the nearest final", fexam:"Final", fsoon:"Date coming soon", back:"← Home", scope:"Final scope", rest:"Other midterm files"}
 };
-function landing(){
-  const t = T[L], m = MT[L]; crumb.innerHTML = "";
-  const card = (k, d, ico) => '<a class="pick p-'+k+'" href="#'+k+'"><span class="tag">'+(k==="mid"?"MIDTERM":"FINAL")+'</span>'+wm(ico)+'<span class="ttl">'+m[k]+'</span><span class="ds">'+d+'</span></a>';
-  app.innerHTML =
-  '<div class="head"><div class="lab">'+t.lab+'</div><h1>'+t.h1+'</h1></div>'+
-  '<p class="ask">'+m.pick+'</p><div class="picks">'+card("fin", m.finD, "book")+card("mid", m.midD, "file")+'</div>';
+const GT = {
+ sum:{ico:"book", ar:"الملخصات", en:"Summaries", d:{ar:"كل محاضرة في ملف لحالها", en:"One file per lecture"}},
+ pra:{ico:"pen", ar:"التدريبات", en:"Practice", d:{ar:"تدريبات واختبارات تجريبية، والحل في ملف منفصل", en:"Practice and mock exams, with solutions in separate files"}},
+ exa:{ico:"file", ar:"الاختبارات السابقة", en:"Past exams", d:{ar:"فاينلات وميدات سابقة محلولة، ووش يتكرر", en:"Solved past finals and midterms, and what repeats"}}
+};
+// one merged list per group: final files first, then midterm files not already listed
+function group(c, g){
+  const [mk, fk] = g, F = c.sections.find(x=>x.k===fk), M = c.sections.find(x=>x.k===mk);
+  const ff = F ? F.files : [], seen = new Set(ff.map(f=>f.f));
+  const mf = M ? M.files.filter(f=>!seen.has(f.f)) : [];
+  return {k: g[2], ff, mf, n: ff.length + mf.length};
 }
 function home(){
-  const t = T[L], m = MT[L], F = MODE==="fin";
-  crumb.innerHTML = '<a class="crumb" href="#home">'+m.back+'</a>';
-  const dt = c => F ? c.fdate : c.date;
-  const up = COURSES.filter(c=>dt(c)&&!c.post&&!(F?false:c.done)&&days(dt(c))>=0).sort((a,b)=>dt(a)<dt(b)?-1:1)[0];
+  const t = T[L], m = MT[L];
+  crumb.innerHTML = "";
+  const up = COURSES.filter(c=>c.fdate&&days(c.fdate)>=0).sort((a,b)=>a.fdate<b.fdate?-1:1)[0];
   app.innerHTML =
-  '<div class="head"><div class="lab">'+(F?"FINAL":"MIDTERM")+'</div><h1>'+m[MODE]+'</h1></div>'+
-  (up? '<div class="next"><div class="big">'+days(dt(up))+'</div><div class="t"><b>'+(F?m.fdays:t.days)+': '+up.name[L]+'</b><span>'+dm(dt(up))+(F&&up.ftime||(!F&&up.time)?' · '+t.at+' '+(F?up.ftime:up.time):'')+'</span></div>'+(cnt(up,MODE)?'<a href="#'+MODE+':'+up.id+'">'+t.open+'</a>':'')+'</div>' : '')+
+  '<div class="head"><div class="lab">'+t.lab+'</div><h1>'+t.h1+'</h1></div>'+
+  (up? '<div class="next"><div class="big">'+days(up.fdate)+'</div><div class="t"><b>'+m.fdays+': '+up.name[L]+'</b><span>'+dm(up.fdate)+(up.ftime?' · '+t.at+' '+up.ftime:'')+'</span></div>'+(count(up)?'<a href="#'+up.id+'">'+t.open+'</a>':'')+'</div>' : '')+
   '<div class="strip">'+t.courses+'</div><div class="grid">'+
-  (F? COURSES.slice().sort((a,b)=>a.fdate<b.fdate?-1:1) : COURSES).map(c=>{ const n=cnt(c,MODE), tag=n?'a':'div', d=dt(c);
-    const meta = F ? (d? m.fexam+' '+dm(d)+' · '+t.left(days(d)) : m.fexam+' · '+m.fsoon) : '';
-    return '<'+tag+' class="course'+(n?'':' off')+'"'+(n?' href="#'+MODE+':'+c.id+'"':'')+'><div class="row"><span class="n">'+c.code+'</span></div>'+wm(c.ico)+'<div class="name">'+c.name[L]+'</div>'+(meta?'<div class="meta">'+meta+'</div>':'')+(n?'':'<span class="pill">'+t.soon+'</span>')+'</'+tag+'>'; }).join("")+'</div>';
+  COURSES.slice().sort((a,b)=>(a.fdate||"9")<(b.fdate||"9")?-1:1).map(c=>{ const n=count(c), tag=n?'a':'div', d=c.fdate;
+    const meta = d? m.fexam+' '+dm(d)+' · '+t.left(days(d)) : m.fexam+' · '+m.fsoon;
+    return '<'+tag+' class="course'+(n?'':' off')+'"'+(n?' href="#'+c.id+'"':'')+'><div class="row"><span class="n">'+c.code+'</span></div>'+wm(c.ico)+'<div class="name">'+c.name[L]+'</div><div class="meta">'+meta+'</div>'+(n?'':'<span class="pill">'+t.soon+'</span>')+'</'+tag+'>'; }).join("")+'</div>';
 }
 function head(c){
-  const t = T[L];
   return '<div class="bar"><span class="n">'+c.code+'</span><h2>'+c.name[L]+'</h2></div>';
 }
 function course(c){
-  const t = T[L], F = MODE==="fin";
-  crumb.innerHTML = '<a class="crumb" href="#'+MODE+'">'+t.backto+MT[L][MODE]+'</a>';
-  const ks = KS[MODE];
-  app.innerHTML = head(c) + (F&&c.fscope?'<div class="strip grp">'+MT[L].fin+' · '+c.fscope[L]+'</div>':'') + '<div class="secs">'+ks.map(k=>{ const s = c.sections.find(x=>x.k===k), n = s ? s.files.length : 0, tag = n ? 'a' : 'div';
-    return '<'+tag+' class="sec s-'+k+(n?'':' off')+'"'+(n?' href="#'+MODE+':'+c.id+'-'+k+'"':'')+'>'+wm(SEC[k].ico)+'<span class="name">'+SEC[k][L]+'</span><span class="desc">'+SEC[k].d[L]+'</span>'+(n?'':'<span class="pill">'+t.soon+'</span>')+'</'+tag+'>'; }).join("")+
-  (c.quiz ? '<a class="sec s-quiz" href="'+c.quiz+'&m='+MODE+'">'+wm("target")+'<span class="name">'+(L==="ar"?"كويز":"Quiz")+'</span><span class="desc">'+(c.quizD?c.quizD[L]:(L==="ar"?"اختيارات وصح وخطأ مع الشرح":"Multiple choice and true/false with explanations"))+'</span><span class="pill on">'+(L==="ar"?"ابدأ":"Start")+'</span></a>' : '')+'</div>';
-}
-function section(c, s){
   const t = T[L];
-  crumb.innerHTML = '<a class="crumb" href="#'+MODE+':'+c.id+'">'+t.backto+c.name[L]+'</a>';
-  let h = head(c)+'<div class="sechead"><span class="ico" aria-hidden="true">'+svg(SEC[s.k].ico)+'</span><h3>'+SEC[s.k][L]+'</h3></div>';
-  h += s.files.map((f,i)=>{ const fl = f.only || L, base = c.id+'/'+fl+'/', V = (file, title) => 'viewer.html?f='+encodeURIComponent(base+file)+'&t='+encodeURIComponent(title);
-      return '<div class="file"><a class="open" href="'+V(f.f, tx(f.t))+'"><span class="n">'+String(i+1).padStart(2,"0")+'</span><span class="tt"><b dir="auto">'+esc(tx(f.t))+'</b><span>'+f.d[L]+'</span></span>'+(f.only && f.only!==L?'<span class="only">'+t.only+'</span>':'')+'<span class="pg">'+(PG[base+f.f]||"")+' '+t.pages+'</span><span class="go" aria-hidden="true">'+t.chev+'</span></a>'+(f.sol?'<a class="sol" href="'+V(f.sol, tx(f.t)+' · '+t.sol)+'">'+t.sol+'</a>':'')+'</div>'; }).join("");
+  crumb.innerHTML = '<a class="crumb" href="#">'+MT[L].back+'</a>';
+  app.innerHTML = head(c) + (c.fscope?'<div class="strip grp">'+c.fscope[L]+'</div>':'') + '<div class="secs">'+GROUPS.map(g=>{ const G = group(c, g), k = G.k, n = G.n, tag = n ? 'a' : 'div';
+    return '<'+tag+' class="sec s-'+k+(n?'':' off')+'"'+(n?' href="#'+c.id+'-'+k+'"':'')+'>'+wm(GT[k].ico)+'<span class="name">'+GT[k][L]+'</span><span class="desc">'+GT[k].d[L]+'</span>'+(n?'':'<span class="pill">'+t.soon+'</span>')+'</'+tag+'>'; }).join("")+
+  (c.quiz ? '<a class="sec s-quiz" href="'+c.quiz+'&m=fin">'+wm("target")+'<span class="name">'+(L==="ar"?"كويز":"Quiz")+'</span><span class="desc">'+(c.quizD?c.quizD[L]:(L==="ar"?"اختيارات وصح وخطأ مع الشرح":"Multiple choice and true/false with explanations"))+'</span><span class="pill on">'+(L==="ar"?"ابدأ":"Start")+'</span></a>' : '')+'</div>';
+}
+function section(c, G){
+  const t = T[L];
+  crumb.innerHTML = '<a class="crumb" href="#'+c.id+'">'+t.backto+c.name[L]+'</a>';
+  let h = head(c)+'<div class="sechead"><span class="ico" aria-hidden="true">'+svg(GT[G.k].ico)+'</span><h3>'+GT[G.k][L]+'</h3></div>';
+  const base = f => c.id+'/'+(f.only || L)+'/';
+  const V = (f, file, title) => 'viewer.html?f='+encodeURIComponent(base(f)+file)+'&t='+encodeURIComponent(title);
+  const row = (f,i) => '<div class="file"><a class="open" href="'+V(f, f.f, tx(f.t))+'"><span class="n">'+String(i+1).padStart(2,"0")+'</span><span class="tt"><b dir="auto">'+esc(tx(f.t))+'</b><span>'+f.d[L]+'</span></span>'+(f.only && f.only!==L?'<span class="only">'+t.only+'</span>':'')+'<span class="pg">'+(PG[base(f)+f.f]||"")+' '+t.pages+'</span><span class="go" aria-hidden="true">'+t.chev+'</span></a>'+(f.sol?'<a class="sol" href="'+V(f, f.sol, tx(f.t)+' · '+t.sol)+'">'+t.sol+'</a>':'')+'</div>';
+  h += G.ff.map(row).join("");
+  if (G.mf.length) h += (G.ff.length?'<div class="strip grp">'+MT[L].rest+'</div>':'') + G.mf.map((f,i)=>row(f, G.ff.length+i)).join("");
   app.innerHTML = h;
 }
 function route(){
-  const t = T[L];
   document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
   document.getElementById("b-ar").setAttribute("aria-pressed", L === "ar");
   document.getElementById("b-en").setAttribute("aria-pressed", L === "en");
   document.title = (L === 'ar' ? 'ملخصات محارب' : 'Muharib Notes');
   let h = (location.hash||"").slice(1);
-  if (h==="mid"||h==="fin") { MODE = h; home(); window.scrollTo(0,0); return; }
-  const k = h.indexOf(":"); if (k>0) { MODE = h.slice(0,k)==="fin"?"fin":"mid"; h = h.slice(k+1); } else MODE = "mid";
-  const i = h.indexOf("-"), cid = i<0?h:h.slice(0,i), sk = i<0?"":h.slice(i+1);
+  const k = h.indexOf(":"); if (k>0) h = h.slice(k+1);          // old links: #fin:cs383-fsum, #mid:cs383
+  const i = h.indexOf("-"), cid = i<0?h:h.slice(0,i);
+  let sk = i<0?"":h.slice(i+1); if (sk[0]==="f") sk = sk.slice(1);
   const c = COURSES.find(x=>x.id===cid);
-  if (c && count(c)) { if (sk && sk[0]==="f") MODE = "fin"; const sec = sk && c.sections.find(x=>x.k===sk && x.files.length); if (sec) section(c, sec); else course(c); window.scrollTo(0,0); }
-  else { landing(); window.scrollTo(0,0); }
+  if (c && count(c)) { const g = GROUPS.find(x=>x[2]===sk), G = g && group(c, g); if (G && G.n) section(c, G); else course(c); }
+  else home();
+  window.scrollTo(0,0);
 }
 function setLang(x){ L = x; try { localStorage.setItem("lang", x); } catch (e) {} route(); }
 document.getElementById("b-ar").addEventListener("click", ()=>setLang("ar"));
