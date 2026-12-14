@@ -204,3 +204,5 @@ e10:"We want R out.",
 e11:"The slide's remark.",
 e12:"Compare the coefficient of M first: 4 > 2."
 };
+// final scope only
+QUIZ.bank=QUIZ.bank.filter(q=>!['l1', 'l2'].includes(q.t)); ['l1', 'l2'].forEach(k=>delete QUIZ.topics[k]);

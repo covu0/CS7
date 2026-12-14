@@ -367,3 +367,5 @@ h16:"The three techniques: reviews, prototyping and test-case generation.",
 h17:"And willing to listen and to get the discussion going.",
 h18:"Making sure the requirements are what the customer really wants."
 };
+// final scope only
+QUIZ.bank=QUIZ.bank.filter(q=>!['l1', 'l2', 'l5', 'l6', 'l7', 'l8'].includes(q.t)); ['l1', 'l2', 'l5', 'l6', 'l7', 'l8'].forEach(k=>delete QUIZ.topics[k]);

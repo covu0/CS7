@@ -164,3 +164,5 @@ bank:[
 {id:"d16",t:"ln",k:"tf",q:"In DDA, rounding makes pixels drift away from the true line for long segments.",a:true,e:"من عيوب DDA مع إن التقريب يستهلك وقت."},
 {id:"d17",t:"ln",k:"mc",q:"setPixel(x, y) is used to:",o:["Store the current color at a pixel position","Read the color of a pixel","Move the electron beam to the origin","Set the screen resolution"],a:0,e:"setPixel يكتب، و getPixel يقرأ."}
 ]};
+// final scope only
+QUIZ.bank=QUIZ.bank.filter(q=>!['in', 'c2'].includes(q.t)); ['in', 'c2'].forEach(k=>delete QUIZ.topics[k]);
