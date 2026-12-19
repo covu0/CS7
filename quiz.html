@@ -17,12 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-:root{--bg:#FAFBFA;--card:#FFFFFF;--ink:#16231F;--muted:#6B7A75;--faint:#9AA7A3;--line:#E4EAE7;--acc:#1F6B52;--soft:#EFF5F2;--gold:#A66A0A;
+:root{--bg:#F4EEE2;--card:#FFFDF8;--ink:#1D2624;--muted:#6F7268;--faint:#A9A596;--line:#E4DACA;--acc:#137A7F;--soft:#E0F0EE;--gold:#C2582B;
 --ok:#1F7A4D;--okbg:#E8F5EE;--bad:#B3261E;--badbg:#FBECEA;
 --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
 @media (prefers-color-scheme:dark){
-:root{--bg:#0A100E;--card:#101815;--ink:#E9F0ED;--muted:#8DA19A;--faint:#62746E;--line:#1E2A26;--acc:#6FC8A5;--soft:#12211C;--gold:#D9A54A;
---ok:#6FC8A5;--okbg:#10261D;--bad:#F2928A;--badbg:#2A1513}
+:root{--bg:#1A1714;--card:#24201C;--ink:#F1ECE4;--muted:#ADA597;--faint:#7D7568;--line:#342E27;--acc:#5FC4C2;--soft:#1F2C2A;--gold:#E8955C;
+--ok:#5FC4C2;--okbg:#10261D;--bad:#F2928A;--badbg:#2A1513}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,sans-serif;font-size:16.5px;line-height:1.9}
@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .chip small{font-family:var(--mono);opacity:.7;margin-inline-start:8px;unicode-bidi:isolate}
 .chip.warn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:transparent}
 .go{display:block;width:100%;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:1.05rem;padding:12px}
-@media (prefers-color-scheme:dark){.go{color:#0A100E}}
+@media (prefers-color-scheme:dark){.go{color:#1A1714}}
 .go:disabled{opacity:.4;cursor:default}
 .ghost{display:block;width:100%;border:1px solid var(--line);background:transparent;border-radius:14px;font-weight:600;padding:11px;margin-top:10px;color:var(--acc)}
 .prog{display:flex;align-items:center;gap:12px;margin-bottom:16px}
