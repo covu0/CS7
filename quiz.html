@@ -72,6 +72,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mono{font-family:var(--mono);font-size:.92em;direction:ltr;unicode-bidi:isolate}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px;font-size:.88em}
 .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.sig{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px;font-size:1.1em}.sig small{font-size:.6em}
+.opt sup,.opt sub,.q sup,.q sub,.ex sup,.ex sub{line-height:0}
 .score{text-align:center;padding:10px 0 4px}
 .score .big{font-family:var(--mono);font-size:3.2rem;font-weight:600;color:var(--gold);line-height:1.1;direction:ltr}
 .score p{color:var(--ink);margin:10px 0 0;font-weight:500}
@@ -174,7 +176,7 @@ function drawSetup(){
     T.append(chip(`${TOPICS[k]}<small>${n}</small>`,sel.has(k),()=>{sel.has(k)?sel.delete(k):sel.add(k);drawSetup()}))}
   const MS=QUIZ.mids||[],MD=$("mids");MD.innerHTML="";MD.hidden=$("midLbl").hidden=!MS.length;
   for(const k of MS){const n=BANK.filter(q=>(q.m||[]).includes(k)).length;
-    MD.append(chip(`${t("midL")(k)}<small>${n}</small>`,selM.has(k),()=>{selM.has(k)?selM.delete(k):selM.add(k);drawSetup()}))}
+    MD.append(chip(`${QUIZ.setN&&QUIZ.setN[k]?QUIZ.setN[k][L]:t("midL")(k)}<small>${n}</small>`,selM.has(k),()=>{selM.has(k)?selM.delete(k):selM.add(k);drawSetup()}))}
   const C=$("counts");C.innerHTML="";
   for(const c of [10,20,0])C.append(chip(c?String(c):t("all"),count===c,()=>{count=c;drawSetup()}));
   $("start").disabled=sel.size===0&&selM.size===0;
@@ -230,7 +232,7 @@ $("again").onclick=()=>{$("done").hidden=true;$("setup").hidden=false;drawSetup(
 function applyLang(){
   document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
-  document.querySelectorAll("[data-t]").forEach(el=>{const v=S[L][el.dataset.t];if(typeof v==="string")el.textContent=v});if(typeof QUIZ!=="undefined"&&QUIZ.sub){const el=document.querySelector('[data-t="sub"]');if(el)el.textContent=QUIZ.sub[L]}
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=S[L][el.dataset.t];if(typeof v==="string")el.textContent=v});if(QUIZ&&QUIZ.setH)$("midLbl").textContent=QUIZ.setH[L];if(typeof QUIZ!=="undefined"&&QUIZ.sub){const el=document.querySelector('[data-t="sub"]');if(el)el.textContent=QUIZ.sub[L]}
   if(!QUIZ)return;
   document.title=t("quiz")+" "+QUIZ.code+" · ملخصات محارب";
   const bk=$("back");bk.href="./#"+(new URLSearchParams(location.search).get("m")==="fin"?"fin":"mid")+":"+QUIZ.id;bk.textContent=(L==="ar"?"→ ":"← ")+QUIZ.code;
@@ -245,7 +247,7 @@ function boot(){
   $("hcode").textContent=QUIZ.code;
   applyLang();drawSetup();
 }
-const ds=document.createElement("script");ds.src="quiz/"+CID+".js?v=8";ds.onload=boot;ds.onerror=boot;document.body.append(ds);
+const ds=document.createElement("script");ds.src="quiz/"+CID+".js?v=9";ds.onload=boot;ds.onerror=boot;document.body.append(ds);
 </script>
 </body>
 </html>
