@@ -299,7 +299,7 @@ function head(c){
 function course(c){
   const t = T[L];
   crumb.innerHTML = '<a class="crumb" href="#">'+MT[L].back+'</a>';
-  app.innerHTML = head(c) + (c.fscope?'<div class="strip grp">'+c.fscope[L]+'</div>':'') + '<div class="secs">'+GROUPS.map(g=>{ const G = group(c, g), k = G.k, n = G.n, tag = n ? 'a' : 'div';
+  app.innerHTML = head(c) + '<div class="secs">'+GROUPS.map(g=>{ const G = group(c, g), k = G.k, n = G.n, tag = n ? 'a' : 'div';
     return '<'+tag+' class="sec s-'+k+(n?'':' off')+'"'+(n?' href="#'+c.id+'-'+k+'"':'')+'>'+wm(GT[k].ico)+'<span class="name">'+GT[k][L]+'</span><span class="desc">'+GT[k].d[L]+'</span>'+(n?'':'<span class="pill">'+t.soon+'</span>')+'</'+tag+'>'; }).join("")+
   (c.quiz ? '<a class="sec s-quiz" href="'+c.quiz+'&m=fin">'+wm("target")+'<span class="name">'+(L==="ar"?"كويز":"Quiz")+'</span><span class="desc">'+(c.quizD?c.quizD[L]:(L==="ar"?"اختيارات وصح وخطأ مع الشرح":"Multiple choice and true/false with explanations"))+'</span><span class="pill on">'+(L==="ar"?"ابدأ":"Start")+'</span></a>' : '')+'</div>';
 }
