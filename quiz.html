@@ -64,6 +64,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .opt.ok .k{background:var(--ok);border-color:var(--ok);color:var(--card)}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}
 .opt.bad .k{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.cd{font-family:var(--mono);font-size:.72rem;line-height:1.65;font-weight:400;background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0 0;overflow-x:auto;direction:ltr;text-align:left;white-space:pre}
+.tests{display:block;font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:10px}
+.sy{display:block;margin:14px auto 4px;max-width:100%}
 .tf{flex-direction:row}
 .tf .opt{justify-content:center;font-weight:600}
 .ex{margin-top:16px;border-radius:14px;padding:12px 16px;background:var(--soft);font-size:.96rem}
@@ -247,7 +250,7 @@ function boot(){
   $("hcode").textContent=QUIZ.code;
   applyLang();drawSetup();
 }
-const ds=document.createElement("script");ds.src="quiz/"+CID+".js?v=9";ds.onload=boot;ds.onerror=boot;document.body.append(ds);
+const ds=document.createElement("script");ds.src="quiz/"+CID+".js?v=10";ds.onload=boot;ds.onerror=boot;document.body.append(ds);
 </script>
 </body>
 </html>
