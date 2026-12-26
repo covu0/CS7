@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>تحدي SEEPP</title>
-<meta name="claude:search" content="An Arabic quiz game for the eight principles of the Software Engineering Code of Ethics (SEEPP). The player reads an English sentence and taps the matching principle. Six levels on a red staircase get harder, each unlocked by scoring 8 of 10, with an explanation after every answer and a round for mistakes.">
+<meta name="claude:search" content="An Arabic quiz game for the eight principles of the Software Engineering Code of Ethics (SEEPP). The player reads an English sentence and taps the matching principle. Six levels on a red staircase get harder, all open from the start with 8 of 10 as the pass mark, with an explanation after every answer and a round for mistakes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Lalezar&display=swap">
 <style>
@@ -21,12 +21,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{d
 #steps button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;padding:12px 16px;background:var(--card);color:var(--ink);margin-inline-start:auto;min-height:62px}
 #steps small{display:block;font-weight:400;font-size:14px;opacity:.8}
 #steps b{font:400 24px/1 Lalezar,sans-serif;white-space:nowrap}
-#steps button:disabled{background:#0003;color:#fff;cursor:not-allowed}
 #steps .now{background:var(--gold);color:#2a0f0c}
 #reset{background:none;text-decoration:underline;font-weight:400;font-size:15px;padding:8px 0}
 </style>
 <section id="home">
-<h1>تحدي SEEPP</h1><p>عشر جمل بكل مستوى. جب 8 من 10 وينفتح لك اللي بعده.</p>
+<h1>تحدي SEEPP</h1><p>ابدأ من أي مستوى. عشر جمل بكل واحد، والنجاح 8 من 10.</p>
 <div id="steps"></div>
 <button id="reset">ابدأ من الصفر</button>
 </section>
@@ -173,9 +172,8 @@ let S={best:[0,0,0,0,0,0],w:{}},G=null;
 try{const o=JSON.parse(localStorage.getItem('seepp1'));if(o&&o.best)S=o}catch(e){}
 const save=()=>{try{localStorage.setItem('seepp1',JSON.stringify(S))}catch(e){}};
 const show=i=>{for(const s of['home','play','end'])$(s).hidden=s!==i;scrollTo(0,0)};
-const open=i=>i===0||S.best[i-1]>=8;
-function home(){G=null;let now=L.findIndex((_,i)=>open(i)&&S.best[i]<8);
- $('steps').innerHTML=L.map((l,i)=>i).reverse().map(i=>`<button data-l="${i}" class="${i===now?'now':''}" style="width:${100-i*7}%" ${open(i)?'':'disabled'}><span>${i+1}. ${L[i][0]}<small>${L[i][1]}</small></span><b dir="${open(i)&&S.best[i]?'ltr':'rtl'}">${!open(i)?'مقفل':S.best[i]?S.best[i]+'/10':'العب'}</b></button>`).join('');show('home')}
+function home(){G=null;let now=S.best.findIndex(b=>b<8);
+ $('steps').innerHTML=L.map((l,i)=>i).reverse().map(i=>`<button data-l="${i}" class="${i===now?'now':''}" style="width:${100-i*7}%"><span>${i+1}. ${L[i][0]}<small>${L[i][1]}</small></span><b dir="${S.best[i]?'ltr':'rtl'}">${S.best[i]?S.best[i]+'/10':'العب'}</b></button>`).join('');show('home')}
 function start(l){const ps=L[l][2],pool=L[l][3].filter(x=>ps.includes(pr(x)));
  // sentences missed before come first, ones just answered right come later
  const r=pool.map(x=>[Math.random()+(S.w[x[1]]||0)*.5,x]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(x=>x[1]);
@@ -197,14 +195,14 @@ function finish(){const t=G.qs.length,ok=G.qs.filter((q,i)=>G.a[i]===pr(byText[q
  if(!G.redo&&ok>S.best[l]){S.best[l]=ok;save()}
  $('score').textContent=ok+'/'+t;
  $('msg').textContent=G.redo?(ok===t?'صلّحتها كلها':'باقي شوي'):pass?(l===5?'ختمت SEEPP':'عدّيت المستوى'):'قريب، أعدها';
- $('sub').textContent=G.redo?'الحين ارجع للمستوى وجربه من جديد.':pass?(l===5?'خلصت الستة كلها.':'انفتح لك: '+L[l+1][0]+'.'):'تحتاج 8 من 10 عشان ينفتح اللي بعده. الجمل اللي غلطت فيها بترجع لك.';
+ $('sub').textContent=G.redo?'الحين ارجع للمستوى وجربه من جديد.':pass?(l===5?'خلصت الستة كلها.':'اللي بعده: '+L[l+1][0]+'.'):'النجاح 8 من 10. الجمل اللي غلطت فيها بترجع لك.';
  const b=[];if(pass&&l<5)b.push(['go','next','المستوى اللي بعده']);if(ok<t)b.push(['alt','redo','تدرب على أغلاطك بس']);b.push(['alt','again','أعد المستوى'],['alt','home','المستويات']);
  if(!(pass&&l<5))b[0][0]='go';
  $('acts').innerHTML=b.map(x=>`<button class="${x[0]}" data-a="${x[1]}">${x[2]}</button>`).join('');
  $('miss').innerHTML=G.qs.map((q,i)=>[byText[q],G.a[i]]).filter(x=>x[1]!==pr(x[0])).map(([x,a])=>`<div><p class="e">${x[1]}</p><p><b>${P[pr(x)].replace('&','&amp;')}</b>، مو ${P[a].replace('&','&amp;')}. ${x[2]}</p></div>`).join('');
  $('miss').hidden=ok===t;show('end')}
 const nxt=()=>{if(G&&G.shown){G.shown=false;draw()}};
-$('steps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)start(+b.dataset.l)};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.l)};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.p)};
 $('next').onclick=nxt;$('quit').onclick=home;
 $('acts').onclick=e=>{const a=e.target.dataset.a;if(a==='next')start(G.l+1);else if(a==='again')start(G.l);else if(a==='redo')redo();else if(a==='home')home()};
