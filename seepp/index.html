@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>تحدي SEEPP</title>
+<meta name="claude:search" content="An Arabic quiz game for the eight principles of the Software Engineering Code of Ethics (SEEPP). The player reads an English sentence and taps the matching principle. Six levels on a red staircase get harder, each unlocked by scoring 8 of 10, with an explanation after every answer and a round for mistakes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9342b,#5c1511);--on:#fff;--card:light-dark(#fff,#1e1412);--ink:light-dark(#2a0f0c,#fbeeea);--line:light-dark(#e8cfca,#543630);--soft:light-dark(#fbeeeb,#2e1e1b);--good:light-dark(#0b6b57,#6fdcc0);--goodbg:light-dark(#d8f3ea,#0f3b31);--badbg:light-dark(#ffe0da,#5a1d17);--gold:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:auto;padding:20px 16px 40px}
+h1,h2{font:400 40px/1.1 Lalezar,"IBM Plex Sans Arabic",sans-serif;margin:0}h2{font-size:32px}p{margin:6px 0}
+button{font:600 17px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:48px;border:0;border-radius:10px;cursor:pointer;color:inherit;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+.go{background:var(--gold);color:#2a0f0c;padding:12px 22px;width:100%}.alt{background:none;border:2px solid currentColor;padding:10px 18px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#steps{display:grid;gap:6px;margin:22px 0 14px}
+#steps button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;padding:12px 16px;background:var(--card);color:var(--ink);margin-inline-start:auto;min-height:62px}
+#steps small{display:block;font-weight:400;font-size:14px;opacity:.8}
+#steps b{font:400 24px/1 Lalezar,sans-serif;white-space:nowrap}
+#steps button:disabled{background:#0003;color:#fff;cursor:not-allowed}
+#steps .now{background:var(--gold);color:#2a0f0c}
+#reset{background:none;text-decoration:underline;font-weight:400;font-size:15px;padding:8px 0}
+</style>
+<section id="home">
+<h1>تحدي SEEPP</h1><p>عشر جمل بكل مستوى. جب 8 من 10 وينفتح لك اللي بعده.</p>
+<div id="steps"></div>
+<button id="reset">ابدأ من الصفر</button>
+</section>
+<style>
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px}#top button{background:#0003;padding:8px 14px}
+#dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0}#dots i{height:8px;border-radius:4px;background:#0004}#dots .y{background:#fff}#dots .n{background:#2a0f0c}#dots .c{background:var(--gold)}
+#paper{background:var(--card);color:var(--ink);border-radius:14px;padding:18px 16px}
+#q{direction:ltr;text-align:left;font-size:21px;line-height:1.4;font-weight:600;margin:0 0 16px;min-height:58px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;direction:ltr}
+#opts button{background:var(--soft);border:2px solid var(--line);padding:8px;font-size:16px}
+#opts .y{background:var(--goodbg);border-color:var(--good)}#opts .n{background:var(--badbg);border-color:#d9342b}
+#opts button:disabled{cursor:default}
+#why{margin-top:14px}#why strong{font-size:19px}#why .go{margin-top:12px}
+</style>
+<section id="play" hidden>
+<div id="top"><strong id="lv"></strong><button id="quit">المستويات</button></div>
+<div id="dots"></div>
+<div id="paper"><p id="q"></p><div id="opts"></div>
+<div id="why" hidden aria-live="polite"><strong id="ver"></strong><p id="exp"></p><button class="go" id="next">التالي</button></div></div>
+</section>
+<style>
+#score{font:400 96px/1 Lalezar,sans-serif;margin:6px 0;direction:ltr;text-align:right}
+#miss{background:var(--card);color:var(--ink);border-radius:14px;padding:4px 16px;margin:16px 0}#miss div{padding:12px 0;border-bottom:1px solid var(--line)}#miss div:last-child{border:0}#miss p{margin:0}#miss .e{direction:ltr;text-align:left;font-weight:600}
+#acts{display:grid;gap:10px}
+</style>
+<section id="end" hidden><h2 id="msg"></h2><div id="score"></div><p id="sub"></p><div id="acts"></div><div id="miss"></div></section>
+</main>
+<script>
+{
+const P=['','Public','Client & Employer','Product','Judgment','Management','Profession','Colleagues','Self'];
+// [clause, sentence, why] - the first digit of the clause is the principle
+const EASY=[
+['1.04','Warn the authorities about a danger to the public.','خطر على الناس.'],
+['1.03','Approve software only if it is safe.','سلامة الناس.'],
+['1.07','Think about users with disabilities.','ناس ممكن ينحرمون من البرنامج.'],
+['1.07','Consider people who cannot afford the software.','ناس ممكن ينحرمون من البرنامج.'],
+['1.08','Volunteer your skills for a good cause.','تطوع للناس، ومهارتك ما تحسنت.'],
+['1.04','Report that the software may harm the environment.','خطر على البيئة والمجتمع.'],
+['2.05',"Keep the client's information confidential.",'أسرار العميل حقه.'],
+['2.05',"Do not share your company's secrets.",'أسرار الشركة حقها.'],
+['2.03',"Use the company's property only with permission.",'ممتلكات الشركة.'],
+['2.08','Do not take a side job that hurts your employer.','شغل جانبي = outside work، واللي يتضرر شركتك.'],
+['2.06','Tell the client early if the project is likely to fail.','تبلّغ العميل بمصلحته.'],
+['2.06','Tell your employer if the project may become too expensive.','تبلّغ صاحب العمل بمشكلة.'],
+['3.10','Test and debug the software well.','testing و debugging على البرنامج نفسه.'],
+['3.11','Write adequate documentation for the project.','توثيق المشروع نفسه، مو مهارتك.'],
+['3.02','Set achievable goals for the project.','أهداف المشروع.'],
+['3.08','Make sure the specifications are well documented.','مواصفات البرنامج.'],
+['3.12','Develop software that respects privacy.','كيف تبني البرنامج.'],
+['3.15','Treat maintenance as seriously as new development.','صيانة البرنامج.'],
+['4.04','Do not accept a bribe.','رشوة = نزاهتك.'],
+['4.04','Do not bill the client twice for the same work.','كلمة client طُعم. فلوس مشبوهة = نزاهتك.'],
+['4.05','Disclose a conflict of interest that cannot be avoided.','تضارب المصالح يميّل قرارك.'],
+['4.03','Stay objective when evaluating software.','المطلوب حيادك أنت.'],
+['4.02','Only endorse documents that you agree with.','اعتمادك قرار من ضميرك.'],
+['5.07','Pay engineers fairly.','الراتب بيد المدير.'],
+['5.06','Describe the job conditions honestly when hiring.','التوظيف بيد المدير.'],
+['5.04','Assign work based on education and experience.','توزيع المهام شغل المدير.'],
+['5.12','Do not punish anyone for raising an ethical concern.','العقاب بيد المدير.'],
+['5.08','Do not unfairly block a qualified person from getting a position.','المناصب بيد المدير.'],
+['5.02','Inform engineers of the standards before holding them to those standards.','اللي يحاسبهم هو المدير.'],
+['6.06','Obey the laws that govern your work.','laws = قواعد المهنة.'],
+['6.10','Avoid working with organizations that conflict with the Code.','جهات تخالف the Code.'],
+['6.03','Take part in professional organizations and publications.','الكلمة مكتوبة: professional.'],
+['6.09','Tell your employer that you are committed to the Code.','employer طُعم. تعلن التزامك بالـ Code.'],
+['6.11','Know that breaking the Code does not fit a professional engineer.','the Code واحتراف المهنة.'],
+['7.03','Give others full credit for their work.','حق زملاءك.'],
+['7.02','Help a coworker grow professionally.','اللي يتطور زميلك.'],
+['7.05',"Listen fairly to a colleague's complaint.",'تسمع زميلك.'],
+['7.04','Review the work of others objectively.','شغل غيرك.'],
+['7.06','Help a coworker understand the password policies.','زميل يساعد زميله.'],
+['7.07',"Do not unfairly harm a coworker's career.",'مسيرة زميلك.'],
+['8.01','Learn about new design methods.','learn = تطور نفسك.'],
+['8.03','Improve your ability to write documentation.','improve your ability = مهارتك أنت.'],
+['8.05','Improve your knowledge of the laws related to your software.','laws طُعم. اللي يتحسن معرفتك.'],
+['8.02','Improve your ability to create reliable software.','مهارتك أنت، مو البرنامج.'],
+['8.06','Improve your knowledge of the Code.','Code طُعم. اللي يتحسن معرفتك.'],
+['8.04','Improve your understanding of the software you work on.','فهمك أنت.']];
+const TRAP=[
+['6.08','Detect, correct, and report errors in the software.','استثناء ينحفظ. أما testing و debugging فهي Product.'],
+['8.07','Do not treat anyone unfairly because of prejudice.','استثناء ينحفظ: prejudice = Self.'],
+['8.08','Do not influence others to break the Code.','استثناء ينحفظ: ما فيها مدير، فهي Self.'],
+['5.11','As a manager, do not ask an engineer to violate the Code.','مدير يطلب من موظف.'],
+['7.08','Ask another specialist when the topic is outside your area.','استشارة أهل الاختصاص = Colleagues.'],
+['2.02','Do not use software that was obtained illegally.','استثناء ينحفظ، مو Profession.'],
+['2.01','Be honest about the limits of your experience.','تصارح اللي تشتغل له.'],
+['3.04','Make sure you are qualified for the project.','الكلمة الكاشفة project.'],
+['6.04','Support other engineers who try to follow the Code.','دعم للميثاق، وما فيها سلطة مدير ولا كلمة colleagues.'],
+['7.01','Encourage your colleagues to follow the Code.','الكلمة مكتوبة: colleagues.'],
+['5.03',"Make sure engineers know the company's policies for protecting passwords.",'مسؤولية المدير. لو قال help colleagues تصير Colleagues.'],
+['6.02','Promote public knowledge of software engineering.','public طُعم. تنشر المعرفة بالمهنة نفسها.'],
+['6.05','Do not promote your own interest at the expense of the profession.','الكلمة مكتوبة: profession.'],
+['1.06','Avoid deception in public statements about software.','تصريحات للناس.'],
+['1.01','Accept full responsibility for your own work.','استثناء ينحفظ: أول بند في Public، مو Self.'],
+['4.06','Refuse to join a committee where you have a hidden conflict of interest.','تضارب مصالح.'],
+['5.10','Give an accused engineer a fair hearing.','التحقيق بيد المدير. أما شكوى زميل فهي Colleagues.'],
+['5.09','Make a fair agreement about who owns the software an engineer helped build.','اتفاق الملكية مع الموظف بيد المدير.'],
+['3.13','Use only accurate data obtained by lawful means.','البيانات الداخلة بالبرنامج.'],
+['2.04','Rely only on documents approved by an authorized person.','اعتماد العميل أو الشركة. أما endorse فهي Judgment.'],
+['3.06','Follow the professional standards that suit the task.','professional طُعم. معايير شغلك على المشروع.'],
+['2.07','Report issues of social concern to the employer or the client.','التبليغ للعميل أو الشركة.']];
+const EXAM=[
+['1.02','Moderate the interests of the software engineer, the employer, the client and the users with the public good.','المرجع في الأخير public good.'],
+['1.04','Disclose to appropriate persons or authorities any actual or potential danger to the user, the public, or the environment.','خطر على الناس.'],
+['1.05','Cooperate in efforts to address matters of grave public concern caused by software.','مشكلة تهم المجتمع.'],
+['1.08','Be encouraged to volunteer professional skills to good causes.','تطوع.'],
+['2.01','Provide service in their areas of competence, being honest about any limitations of their experience and education.','تصارح بحدود خبرتك.'],
+['2.03','Use the property of a client or employer only in ways properly authorized.','ممتلكات العميل أو الشركة.'],
+['2.05','Keep private any confidential information gained in their professional work.','أسرار الشغل.'],
+['2.08','Accept no outside work detrimental to the work they perform for their primary employer.','outside work.'],
+['3.01','Strive for high quality, acceptable cost and a reasonable schedule.','جودة المنتج وتكلفته ووقته.'],
+['3.05','Ensure an appropriate method is used for any project on which they work.','منهجية المشروع.'],
+['3.07','Strive to fully understand the specifications for software on which they work.','مواصفات البرنامج. لو قال improve their understanding تصير Self.'],
+['3.10','Ensure adequate testing, debugging, and review of software and related documents.','اختبار البرنامج.'],
+['3.14','Maintain the integrity of data, being sensitive to outdated or flawed occurrences.','سلامة البيانات بالبرنامج.'],
+['4.01','Temper all technical judgments by the need to support and maintain human values.','الكلمة مكتوبة: judgments.'],
+['4.02','Only endorse documents either prepared under their supervision or within their areas of competence.','اعتمادك قرار من ضميرك.'],
+['4.03','Maintain professional objectivity with respect to any software they are asked to evaluate.','الحياد.'],
+['4.04','Not engage in deceptive financial practices such as bribery or double billing.','فلوس مشبوهة.'],
+['5.01','Ensure good management for any project on which they work, including procedures for reduction of risk.','الكلمة مكتوبة: management.'],
+['5.06','Attract potential software engineers only by full and accurate description of the conditions of employment.','توظيف.'],
+['5.07','Offer fair and just remuneration.','remuneration = الأجر.'],
+['5.12','Not punish anyone for expressing ethical concerns about a project.','العقاب بيد المدير.'],
+['6.01','Help develop an organizational environment favorable to acting ethically.','بيئة تشجع أخلاق المهنة.'],
+['6.07','Be accurate in stating the characteristics of software on which they work, avoiding false claims.','وصف خصائص البرنامج بصدق = سمعة المهنة.'],
+['6.08','Take responsibility for detecting, correcting, and reporting errors in software.','استثناء ينحفظ.'],
+['6.13','Report significant violations of this Code to appropriate authorities.','مخالفة الـ Code. أما خطر على الناس فهو Public.'],
+['7.03','Credit fully the work of others and refrain from taking undue credit.','حق زملاءك.'],
+['7.04','Review the work of others in an objective, candid, and properly-documented way.','شغل غيرك.'],
+['7.08','In situations outside of their own areas of competence, call upon the opinions of other professionals.','استشارة مختص.'],
+['8.01','Further their knowledge of developments in the design, maintenance and testing of software.','further their knowledge = تطور نفسك.'],
+['8.07','Not give unfair treatment to anyone because of any irrelevant prejudices.','prejudice.'],
+['8.08','Not influence others to undertake any action that involves a breach of this Code.','تدفع غيرك يخالف.']];
+const all=[1,2,3,4,5,6,7,8],L=[
+['البداية','المشروع ولا نفسك ولا زميلك؟',[3,7,8],EASY],
+['المدير والعميل','ندخل Management و Client',[2,3,5,7,8],EASY],
+['ناس، ضمير، مهنة','Public و Judgment و Profession',[1,4,6],EASY],
+['الثمانية كلها','كل المبادئ مع بعض',all,EASY],
+['الفخاخ','الاستثناءات والكلمات الخداعة',all,TRAP],
+['مستوى الدكتور','نص المحاضرة الأصلي',all,EXAM]];
+const $=i=>document.getElementById(i),pr=x=>+x[0][0],shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const byText=Object.fromEntries([...EASY,...TRAP,...EXAM].map(x=>[x[1],x]));
+let S={best:[0,0,0,0,0,0],w:{}},G=null;
+try{const o=JSON.parse(localStorage.getItem('seepp1'));if(o&&o.best)S=o}catch(e){}
+const save=()=>{try{localStorage.setItem('seepp1',JSON.stringify(S))}catch(e){}};
+const show=i=>{for(const s of['home','play','end'])$(s).hidden=s!==i;scrollTo(0,0)};
+const open=i=>i===0||S.best[i-1]>=8;
+function home(){G=null;let now=L.findIndex((_,i)=>open(i)&&S.best[i]<8);
+ $('steps').innerHTML=L.map((l,i)=>i).reverse().map(i=>`<button data-l="${i}" class="${i===now?'now':''}" style="width:${100-i*7}%" ${open(i)?'':'disabled'}><span>${i+1}. ${L[i][0]}<small>${L[i][1]}</small></span><b dir="${open(i)&&S.best[i]?'ltr':'rtl'}">${!open(i)?'مقفل':S.best[i]?S.best[i]+'/10':'العب'}</b></button>`).join('');show('home')}
+function start(l){const ps=L[l][2],pool=L[l][3].filter(x=>ps.includes(pr(x)));
+ // sentences missed before come first, ones just answered right come later
+ const r=pool.map(x=>[Math.random()+(S.w[x[1]]||0)*.5,x]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(x=>x[1]);
+ G={l,ps,qs:shuf(r).map(x=>x[1]),a:[],redo:false};draw()}
+function redo(){const m=G.qs.filter((q,i)=>G.a[i]!==pr(byText[q]));G={l:G.l,ps:G.ps,qs:shuf(m),a:[],redo:true};draw()}
+function draw(){const answered=G.shown,n=answered?G.a.length-1:G.a.length;if(n>=G.qs.length)return finish();
+ const x=byText[G.qs[n]],p=pr(x);
+ $('lv').textContent=G.redo?'تدريب على أغلاطك':`المستوى ${G.l+1}: ${L[G.l][0]}`;
+ $('dots').style.gridTemplateColumns=`repeat(${G.qs.length},1fr)`;
+ $('dots').innerHTML=G.qs.map((q,i)=>`<i class="${i<G.a.length?(G.a[i]===pr(byText[q])?'y':'n'):i===n?'c':''}"></i>`).join('');
+ $('q').textContent=x[1];
+ $('opts').innerHTML=G.ps.map(o=>`<button data-p="${o}" ${answered?'disabled':''} class="${answered?(o===p?'y':o===G.a[n]?'n':''):''}">${P[o].replace('&','&amp;')}</button>`).join('');
+ $('why').hidden=!answered;
+ if(answered){$('ver').textContent=G.a[n]===p?'صح عليك':'لا، الجواب '+P[p];$('exp').textContent=x[2]+' (بند '+x[0]+')';$('next').textContent=n===G.qs.length-1?'شف نتيجتك':'التالي'}
+ show('play');if(answered){$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}}
+function answer(o){if(!G||G.shown||G.a.length>=G.qs.length||!G.ps.includes(o))return;const x=byText[G.qs[G.a.length]],ok=o===pr(x);
+ G.a.push(o);G.shown=true;S.w[x[1]]=ok?Math.max(-1,(S.w[x[1]]||0)-1):Math.min(3,(S.w[x[1]]||0)+2);save();draw()}
+function finish(){const t=G.qs.length,ok=G.qs.filter((q,i)=>G.a[i]===pr(byText[q])).length,l=G.l,pass=ok>=8&&!G.redo;
+ if(!G.redo&&ok>S.best[l]){S.best[l]=ok;save()}
+ $('score').textContent=ok+'/'+t;
+ $('msg').textContent=G.redo?(ok===t?'صلّحتها كلها':'باقي شوي'):pass?(l===5?'ختمت SEEPP':'عدّيت المستوى'):'قريب، أعدها';
+ $('sub').textContent=G.redo?'الحين ارجع للمستوى وجربه من جديد.':pass?(l===5?'خلصت الستة كلها.':'انفتح لك: '+L[l+1][0]+'.'):'تحتاج 8 من 10 عشان ينفتح اللي بعده. الجمل اللي غلطت فيها بترجع لك.';
+ const b=[];if(pass&&l<5)b.push(['go','next','المستوى اللي بعده']);if(ok<t)b.push(['alt','redo','تدرب على أغلاطك بس']);b.push(['alt','again','أعد المستوى'],['alt','home','المستويات']);
+ if(!(pass&&l<5))b[0][0]='go';
+ $('acts').innerHTML=b.map(x=>`<button class="${x[0]}" data-a="${x[1]}">${x[2]}</button>`).join('');
+ $('miss').innerHTML=G.qs.map((q,i)=>[byText[q],G.a[i]]).filter(x=>x[1]!==pr(x[0])).map(([x,a])=>`<div><p class="e">${x[1]}</p><p><b>${P[pr(x)].replace('&','&amp;')}</b>، مو ${P[a].replace('&','&amp;')}. ${x[2]}</p></div>`).join('');
+ $('miss').hidden=ok===t;show('end')}
+const nxt=()=>{if(G&&G.shown){G.shown=false;draw()}};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)start(+b.dataset.l)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.p)};
+$('next').onclick=nxt;$('quit').onclick=home;
+$('acts').onclick=e=>{const a=e.target.dataset.a;if(a==='next')start(G.l+1);else if(a==='again')start(G.l);else if(a==='redo')redo();else if(a==='home')home()};
+let sure=0;$('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='متأكد؟ اضغط مرة ثانية وينمسح تقدمك';setTimeout(()=>{sure=0;$('reset').textContent='ابدأ من الصفر'},4000);return}S={best:[0,0,0,0,0,0],w:{}};save();home()};
+addEventListener('keydown',e=>{if(G&&!$('play').hidden&&e.key>='1'&&e.key<='8'&&!G.shown)answer(G.ps[e.key-1])});
+const h=window.claude?.hot;h?.snapshot?.(()=>({G}));
+const boot=d=>{if(d?.G?.qs?.every(q=>byText[q])){G=d.G;draw()}else home()};
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>
