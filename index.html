@@ -220,7 +220,7 @@ const COURSES = [
    {k:"fexa", files:[
     {f:"final-previous.pdf", sol:"final-previous-solutions.pdf", t:{ar:"فاينل سابق", en:"Previous Final"}, d:{ar:"صح وخطأ، اختياري، Color models، و Transformations، مع الحل", en:"True/false, MCQ, color models and transformations, with solutions"}}]}
   ]},
- {id:"cs383", code:"CS383", quiz:"quiz.html?c=cs383", quizD:{ar:"215 سؤال اختيارات وصح وخطأ على منهج الفاينل، مع الشرح", en:"215 multiple choice and true/false questions on the final scope, with explanations"}, done:true, ico:"se", fdate:"2026-12-27", ftime:"1:00", date:"2026-10-27", time:"1:30", name:{ar:"هندسة البرمجيات", en:"Software Engineering"},
+ {id:"cs383", code:"CS383", quiz:"quiz.html?c=cs383", quizD:{ar:"215 سؤال اختيارات وصح وخطأ على منهج الفاينل، مع الشرح", en:"215 multiple choice and true/false questions on the final scope, with explanations"}, done:true, ico:"se", fdate:"2026-12-27", ftime:"1:00", fover:true, date:"2026-10-27", time:"1:30", name:{ar:"هندسة البرمجيات", en:"Software Engineering"},
   fscope:{ar:"المنهج: المحاضرات 3 و 4، و 11 إلى 14، و 16 إلى 20", en:"Scope: lectures 3 and 4, 11 to 14 and 16 to 20"},
   sections:[
    {k:"fexa", files:[
@@ -285,13 +285,13 @@ function group(c, g){
 function home(){
   const t = T[L], m = MT[L];
   crumb.innerHTML = "";
-  const up = COURSES.filter(c=>c.fdate&&days(c.fdate)>=0).sort((a,b)=>a.fdate<b.fdate?-1:1)[0];
+  const up = COURSES.filter(c=>c.fdate&&!c.fover&&days(c.fdate)>=0).sort((a,b)=>a.fdate<b.fdate?-1:1)[0];
   app.innerHTML =
   '<div class="head"><div class="lab">'+t.lab+'</div><h1>'+t.h1+'</h1></div>'+
   (up? '<div class="next"><div class="big">'+days(up.fdate)+'</div><div class="t"><b>'+m.fdays(days(up.fdate))+': '+up.name[L]+'</b><span>'+dm(up.fdate)+(up.ftime?' · '+t.at+' '+up.ftime:'')+'</span></div>'+(count(up)?'<a href="#'+up.id+'">'+t.open+'</a>':'')+'</div>' : '')+
   '<div class="strip">'+t.courses+'</div><div class="grid">'+
   COURSES.slice().sort((a,b)=>(a.fdate||"9")<(b.fdate||"9")?-1:1).map(c=>{ const n=count(c), tag=n?'a':'div', d=c.fdate;
-    const meta = d? m.fexam+' '+dm(d)+' · '+t.left(days(d)) : m.fexam+' · '+m.fsoon;
+    const meta = d? m.fexam+' '+dm(d)+' · '+(c.fover||days(d)<0?m.done:t.left(days(d))) : m.fexam+' · '+m.fsoon;
     return '<'+tag+' class="course'+(n?'':' off')+'"'+(n?' href="#'+c.id+'"':'')+'><div class="row"><span class="n">'+c.code+'</span></div>'+wm(c.ico)+'<div class="name">'+c.name[L]+'</div><div class="meta">'+meta+'</div>'+(n?'':'<span class="pill">'+t.soon+'</span>')+'</'+tag+'>'; }).join("")+'</div>';
 }
 function head(c){
