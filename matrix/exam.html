@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="تدريب فاينل الرسم">
-<meta property="og:description" content="اكتب المصفوفة من راسك، ومسائل ومقارنات زي الاختبار">
+<meta property="og:description" content="اكتب المصفوفة من راسك، ومسائل ومقارنات للاختبار">
 <meta property="og:url" content="https://covu0.github.io/CS7/matrix/exam.html">
 <meta property="og:image" content="https://covu0.github.io/CS7/matrix/cover.png">
 <meta property="og:image:width" content="1200">
@@ -41,8 +41,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--main);outline-offse
 #op{display:grid;gap:8px;direction:ltr;margin-top:10px}#op.two{grid-template-columns:1fr 1fr}#op button{padding:10px;font-size:17px}#op .ok{background:var(--good)}#op .no{background:var(--bad)}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#nx{width:100%;margin-top:10px}
 </style></head><body><main>
-<nav class="tabs"><a href="./">تعلّم</a><a href="exam.html" aria-current="page">زي الاختبار</a></nav>
-<h1 id="ti">زي الاختبار</h1>
+<nav class="tabs"><a href="./">تعلّم</a><a href="exam.html" aria-current="page">تدرب للاختبار</a></nav>
+<h1 id="ti">تدرب للاختبار</h1>
 <p id="intro">السؤال بالإنجليزي مثل ورقة الاختبار، وأنت تكتب الحل من الصفر.</p>
 <div id="home"></div>
 <div id="quiz" hidden>
@@ -109,7 +109,7 @@ mc('In M = R · T, which is applied first?','T','R','Both together','Neither'),m
 const MIX=()=>{const n=sh(NUM());return[...THE().slice(0,5),...CMP().slice(0,3),...sh(SYM()).slice(0,3),...n.slice(0,3),COL()[0]]};
 const SEC=[['اكتب المصفوفة','بالرموز ومن راسك، 2D و 3D',()=>sh(SYM())],['مسائل كاملة','تحريك وتدوير ودمج، خطوة خطوة',NUM],['المقارنات','وش حق مين؟ خمس مقارنات',CMP],['صح وخطأ واختياري','كل الشباتر',THE],['الألوان والشاشة','تحويل RGB و CMY، وحساب Resolution',COL],['اختبار مخلوط','15 سؤال من كل شي',MIX]];
 let sec=0,qs=[],i=0,q,z=0,v=[],cur=0,bad=[],tries=0,err=false,wrong=[],done=false,best={};try{best=JSON.parse(localStorage.cgexam||'{}')}catch(e){}
-function home(){$('home').hidden=$('intro').hidden=false;$('quiz').hidden=true;$('ti').textContent='زي الاختبار';$('home').innerHTML=SEC.map((x,k)=>`<button data-k="${k}"><span>${x[0]}<small>${x[1]}</small></span><b>${best[k]||''}</b></button>`).join('');scrollTo(0,0)}
+function home(){$('home').hidden=$('intro').hidden=false;$('quiz').hidden=true;$('ti').textContent='تدرب للاختبار';$('home').innerHTML=SEC.map((x,k)=>`<button data-k="${k}"><span>${x[0]}<small>${x[1]}</small></span><b>${best[k]||''}</b></button>`).join('');scrollTo(0,0)}
 function begin(list){qs=list;i=0;wrong=[];$('home').hidden=$('intro').hidden=true;$('quiz').hidden=false;$('ti').textContent=SEC[sec][0];show();scrollTo(0,0)}
 function show(){q=qs[i];z=0;err=false;done=false;$('old').innerHTML='';$('say').textContent='';$('en').innerHTML=q.en;reset();draw()}
 function reset(){v=[];bad=[];cur=0;tries=0}

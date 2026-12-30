@@ -32,7 +32,7 @@ button{font:inherit;font-weight:600;min-height:46px;border:1px solid var(--line)
 button:focus-visible{outline:3px solid var(--main);outline-offset:2px}.go{background:var(--main);color:var(--on);border-color:var(--main)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><style>.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.tabs a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}.tabs [aria-current]{background:var(--main);color:var(--on)}</style></head><body><main>
-<nav class="tabs"><a href="./" aria-current="page">تعلّم</a><a href="exam.html">زي الاختبار</a></nav>
+<nav class="tabs"><a href="./" aria-current="page">تعلّم</a><a href="exam.html">تدرب للاختبار</a></nav>
 <style>#lv{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}#lv button{padding:0;min-height:44px}#lv .d{background:var(--good)}#lv [aria-current]{background:var(--main);color:var(--on)}#dots{color:var(--soft);font-size:15px}</style>
 <nav id="lv" aria-label="المستويات"></nav>
 <h1 id="ti"></h1><p id="tx"></p>
@@ -75,7 +75,7 @@ const L=[
 ['Rotate 90: دوّر','القطر أصفار، والسالب فوق. الرقمين ينقلبون، والسالب يطلع على x.',()=>ro(5,2,1),n=>ro(R(1,4),R(5,9),n>0)],
 ['Reflect و Shear','الانعكاس يحط سالب على حرف واحد. و Shear يحط رقم جنب الـ 1 بالصف الأول.',()=>rs(0,4,3,0),n=>rs([0,2,1][n%3],R(1,5),R(1,5),R(2,3))],
 ['Composite: ادمج','اللي صار أول ينكتب على اليمين. وأول عمودين نفس المصفوفة اليسار، فاحسب العمود الأخير.',()=>co(0,2,-3,1,5,1),n=>co(n%2,nz(-3,4),nz(-3,4),R(2,4),R(2,5),n>1)],
-['زي الاختبار','خمس أسئلة مخلوطة وبدون ألوان. لو وقفت اضغط ساعدني.',null,n=>[()=>tr(R(1,6),R(1,6),nz(-4,4),nz(-4,4),1),()=>co(0,nz(-3,4),nz(-3,4),R(2,4),R(2,4),1),()=>ro(R(1,9),R(1,9),1),()=>rs(pk([0,1,2]),R(1,5),R(1,5),R(2,3)),()=>co(1,nz(-3,4),nz(-3,4),1,1,1)][n%5]()]];
+['خليط','خمس أسئلة مخلوطة وبدون ألوان. لو وقفت اضغط ساعدني.',null,n=>[()=>tr(R(1,6),R(1,6),nz(-4,4),nz(-4,4),1),()=>co(0,nz(-3,4),nz(-3,4),R(2,4),R(2,4),1),()=>ro(R(1,9),R(1,9),1),()=>rs(pk([0,1,2]),R(1,5),R(1,5),R(2,3)),()=>co(1,nz(-3,4),nz(-3,4),1,1,1)][n%5]()]];
 let l=0,q,n=-1,s=0,v=[],bad=[],tries=0,help=false,done={};
 try{done=JSON.parse(localStorage.mxdone||'{}')}catch(e){}
 const N=()=>l==8?5:3,val=(m,r,c)=>q[m][r][c],ix=(m,r,c)=>q.h.findIndex(h=>h[0]==m&&h[1]==r&&h[2]==c);
@@ -109,7 +109,7 @@ e.innerHTML=`<path d="M${X(x0)} ${Y(0)}H${X(x1)}M${X(0)} ${Y(y0)}V${Y(y1)}" stro
 function check(){
 const k=q.h.findIndex((_,k)=>!ok(k));
 q.h.forEach((_,j)=>bad[j]=v[j]!=null&&v[j]!==''&&!ok(j));
-if(k<0){solved=true;$('say').textContent='صح عليك!';$('nx').textContent=n+1<N()?'السؤال التالي':l<8?'المستوى التالي':'يلا زي الاختبار';if(n+1==N()){done[l]=1;try{localStorage.mxdone=JSON.stringify(done)}catch(e){}$('say').textContent=l<8?'صح! خلصت المستوى.':'صح! خلصت كل المستويات.'}draw();return}
+if(k<0){solved=true;$('say').textContent='صح عليك!';$('nx').textContent=n+1<N()?'السؤال التالي':l<8?'المستوى التالي':'يلا تدرب للاختبار';if(n+1==N()){done[l]=1;try{localStorage.mxdone=JSON.stringify(done)}catch(e){}$('say').textContent=l<8?'صح! خلصت المستوى.':'صح! خلصت كل المستويات.'}draw();return}
 s=k;
 if(!bad[k]){$('say').textContent='باقي خانة فاضية.';draw();return}
 tries++;help=true;
