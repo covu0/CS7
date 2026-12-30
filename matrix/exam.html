@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MH1970RGRG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MH1970RGRG');
+  gtag('config', 'G-DC3CWZ540B');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تدريب فاينل الرسم">
+<meta property="og:description" content="اكتب المصفوفة من راسك، ومسائل ومقارنات زي الاختبار">
+<meta property="og:url" content="https://covu0.github.io/CS7/matrix/exam.html">
+<meta property="og:image" content="https://covu0.github.io/CS7/matrix/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>تدريب فاينل الرسم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe4d2,#211a16);--card:light-dark(#fffdf9,#2e2520);--ink:light-dark(#2b201a,#f5eadc);--soft:light-dark(#66564b,#c9b8a8);--line:light-dark(#d6c4ab,#54453b);--main:light-dark(#763f2d,#d98d63);--on:light-dark(#fff,#211a16);--row:light-dark(#ffd08a,#8a5410);--good:light-dark(#cfe6b4,#3f5f23);--bad:light-dark(#f6b8a8,#8a3426)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:14px 14px 40px}h1{font-size:26px;line-height:1.3;margin:12px 0 4px}p{margin:0 0 10px}
+button{font:inherit;font-weight:600;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--main);outline-offset:2px}.go{background:var(--main);color:var(--on);border-color:var(--main)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.tabs a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}.tabs [aria-current]{background:var(--main);color:var(--on)}
+#home{display:grid;gap:8px}#home button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;padding:10px 14px}#home small{display:block;font-weight:400;font-size:14px;color:var(--soft)}#home b{flex:none;font-size:15px;direction:ltr}
+.st{background:var(--card);border-radius:16px;padding:12px 8px;text-align:center}.bar{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}.bar button{min-height:40px;padding:0 14px;font-size:15px}
+#en{direction:ltr;font-weight:600;font-size:19px;line-height:1.45;padding:12px 8px;text-wrap:balance}
+#old,#mx{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}#old{font-size:14px}#old .m b{width:auto;min-width:22px;height:26px;font-size:14px;padding:0 3px}
+.mb small{display:block;font-size:14px;color:var(--soft)}.m{display:grid;border-inline:2px solid;border-radius:9px;padding:4px;gap:4px;margin:auto}
+.m b,.m button{font-size:18px;font-weight:600;width:66px;height:50px;min-height:0;display:grid;place-items:center;border-radius:8px;padding:0;line-height:1.15}.m4 button{width:clamp(54px,17vw,66px);font-size:16px}
+.m button{border:2px dashed var(--main);background:none}.m .on{border-style:solid;box-shadow:0 0 0 3px var(--row)}.m .ok{background:var(--good)}.m .no{background:var(--bad)}
+.fr{display:inline-grid;text-align:center;font-size:16px}.fr i{font-style:normal;padding:0 5px}.fr i:first-child{border-bottom:2px solid}
+#cap{font-weight:600;margin:10px 6px 6px}#say{margin:10px 6px 0;min-height:28px}
+#kb{direction:ltr;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}#kb button{font-size:18px;padding:0 2px;line-height:1.2}#kb.t{grid-template-columns:repeat(4,minmax(0,1fr))}#kb.t button{font-size:16px}#kb .w{grid-column:span 2}#kb.t .w{grid-column:1/-1}
+#op{display:grid;gap:8px;direction:ltr;margin-top:10px}#op.two{grid-template-columns:1fr 1fr}#op button{padding:10px;font-size:17px}#op .ok{background:var(--good)}#op .no{background:var(--bad)}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#nx{width:100%;margin-top:10px}
+</style></head><body><main>
+<nav class="tabs"><a href="./">تعلّم</a><a href="exam.html" aria-current="page">زي الاختبار</a></nav>
+<h1 id="ti">زي الاختبار</h1>
+<p id="intro">السؤال بالإنجليزي مثل ورقة الاختبار، وأنت تكتب الحل من الصفر.</p>
+<div id="home"></div>
+<div id="quiz" hidden>
+<section class="st"><div class="bar"><span id="num"></span><button id="back">رجوع</button></div>
+<div id="en"></div><div id="old"></div><div id="cap"></div><div id="mx"></div><p id="say" aria-live="polite"></p></section>
+<div id="op"></div><div class="act" id="act"><button id="base">ابدأ بـ 1 و 0</button><button id="hint">ساعدني</button></div><div id="kb"></div><button id="nx" class="go">التالي</button></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),nz=(a,b)=>{let v;do v=R(a,b);while(!v);return v},pk=a=>a[R(0,a.length-1)],sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(0,--i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=v=>{v=String(v);if(v.startsWith('F:')){const [a,b]=v.slice(2).split('|');return`<span class="fr"><i>${a}</i><i>${b}</i></span>`}return v.replace('-','−')};
+const mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,v,k)=>s+v*b[k][j],0)));
+const T=(x,y)=>[[1,0,x],[0,1,y],[0,0,1]],S=(x,y)=>[[x,0,0],[0,y,0],[0,0,1]],RO=[[0,-1,0],[1,0,0],[0,0,1]],CW=[[0,1,0],[-1,0,0],[0,0,1]],P=(...a)=>[...a,1].map(v=>[v]),pt=(...a)=>'<span style="white-space:nowrap">('+a.map(f).join(', ')+')</span>';
+const st=(cap,g,hint,lab='',pal)=>({cap,g,hint,lab,pal});
+const mt=(en,g,pal,hint)=>({en,s:[st('اكتب المصفوفة',g,hint,'',['0','1',...pal])]});
+const c='cos θ',s='sin θ',ns='−sin θ',I=(...a)=>a;
+const SYM=()=>[
+mt('Write the 2D translation matrix.',[[1,0,'tx'],[0,1,'ty'],[0,0,1]],['tx','ty','−tx','−ty'],'الحركة بالعمود الأخير.'),
+mt('Write the 2D scaling matrix.',[['sx',0,0],[0,'sy',0],[0,0,1]],['sx','sy','−1'],'التكبير على القطر.'),
+mt('Write the 2D rotation matrix by an angle θ about the origin.',[[c,ns,0],[s,c,0],[0,0,1]],[c,s,ns,'−cos θ'],'cos على القطر، والسالب عند sin اللي فوق.'),
+mt('Find the 2D shear transformation matrix in the x-direction.',[[1,'shx',0],[0,1,0],[0,0,1]],['shx','shy','−1'],'x يعني الصف الأول، والرقم جنب الـ 1.'),
+mt('Find the 2D shear transformation matrix in the y-direction.',[[1,0,0],['shy',1,0],[0,0,1]],['shx','shy','−1'],'y يعني الصف الثاني، والرقم قبل الـ 1.'),
+mt('Reflect about the line x = 0. Write the matrix.',[['−1',0,0],[0,1,0],[0,0,1]],['−1'],'x = 0 يعني السالب على x، أول القطر.'),
+mt('Reflect about the line y = 0. Write the matrix.',[[1,0,0],[0,'−1',0],[0,0,1]],['−1'],'y = 0 يعني السالب على y، ثاني القطر.'),
+mt('Reflect about the origin. Write the matrix.',[['−1',0,0],[0,'−1',0],[0,0,1]],['−1'],'حول الأصل: الاثنين بالسالب، والأخير يبقى 1.'),
+mt('Find the inverse scaling matrix.',[['F:1|sx',0,0],[0,'F:1|sy',0],[0,0,1]],['sx','sy','−sx','−sy','F:1|sx','F:1|sy'],'عكس الضرب: تقلب الرقم.'),
+mt('Find the inverse translation matrix.',[[1,0,'−tx'],[0,1,'−ty'],[0,0,1]],['tx','ty','−tx','−ty','F:1|tx','F:1|ty'],'عكس الجمع: تقلب الإشارة.'),
+mt('Find the inverse rotation matrix.',[[c,s,0],[ns,c,0],[0,0,1]],[c,s,ns,'−cos θ'],'نفس التدوير، بس السالب ينزل تحت.'),
+mt('Find the composite matrix for two successive scalings.',[['sx1·sx2',0,0],[0,'sy1·sy2',0],[0,0,1]],['sx1·sx2','sy1·sy2','sx1+sx2','sy1+sy2'],'التكبير مرتين ينضرب.'),
+mt('Find the composite matrix for two successive translations.',[[1,0,'tx1+tx2'],[0,1,'ty1+ty2'],[0,0,1]],['tx1·tx2','ty1·ty2','tx1+tx2','ty1+ty2'],'التحريك مرتين ينجمع، وبالعمود الأخير.'),
+mt('Rotate in the clockwise direction by 90 degrees. Write the matrix.',CW.map(r=>r.map(v=>v<0?'−1':v)),['−1'],'مع الساعة: السالب تحت.'),
+mt('Write the homogeneous matrix for a 3D translation.',[[1,0,0,'tx'],[0,1,0,'ty'],[0,0,1,'tz'],[0,0,0,1]],['tx','ty','tz'],'نفس 2D، بس 4×4، والحركة بالعمود الأخير.'),
+mt('Write the homogeneous matrix for a 3D scaling.',[['sx',0,0,0],[0,'sy',0,0],[0,0,'sz',0],[0,0,0,1]],['sx','sy','sz'],'على القطر، والأخير 1.'),
+mt('Write the 3D rotation matrix about the z axis.',[[c,ns,0,0],[s,c,0,0],[0,0,1,0],[0,0,0,1]],[c,s,ns],'z ما يتغير، والباقي مثل تدوير 2D.'),
+mt('Write the 3D rotation matrix about the x axis.',[[1,0,0,0],[0,c,ns,0],[0,s,c,0],[0,0,0,1]],[c,s,ns],'x ما يتغير، يعني أول صف 1 وأصفار. والمربع اللي بالنص هو التدوير.'),
+mt('Write the 3D rotation matrix about the y axis.',[[c,0,s,0],[0,1,0,0],[ns,0,c,0],[0,0,0,1]],[c,s,ns],'y ما يتغير، يعني الصف الثاني. وهنا السالب تحت.')];
+const xy=()=>[R(1,6),R(1,6)],A='بالضرب، أو بالاختصار وتأكد.';
+const NUM=()=>[
+()=>{const [x,y]=xy(),a=nz(-4,5),b=nz(-4,5);return{en:`Translate the point ${pt(x,y)} by ${f(a)} in the x-direction and ${f(b)} in the y-direction.`,s:[st('اكتب مصفوفة التحريك',T(a,b),'الأول مع x والثاني مع y، بالعمود الأخير.','T'),st('النقطة بعد التحريك',mul(T(a,b),P(x,y)),'اجمع: x مع الأول، و y مع الثاني.','Result')]}},
+()=>{const [x,y]=xy(),a=nz(-3,4),b=nz(-3,4),q=mul(T(a,b),P(x,y));return{en:`Translate the point ${pt(x,y)} by ${f(a)} in the x-direction and ${f(b)} in the y-direction, then rotate it anti-clockwise by 90 degrees about (0, 0).`,s:[st('1. مصفوفة التحريك',T(a,b),'بالعمود الأخير.','T'),st('2. النقطة بعد التحريك',q,'اجمع.','After T'),st('3. مصفوفة التدوير 90',RO,'القطر أصفار، والسالب فوق، و 1 تحت.','R'),st('4. النقطة النهائية',mul(RO,q),'اقلب الرقمين، ثم سالب على اللي فوق.','Result')]}},
+()=>{const [x,y]=xy(),a=nz(-3,4),b=nz(-3,4),u=R(2,4),v=R(2,4),M=mul(S(u,v),T(a,b));return{en:`Find the composite matrix that translates by T${pt(a,b)} then scales by S${pt(u,v)}. Apply it to the point ${pt(x,y)}.`,s:[st('1. المصفوفة اللي على اليسار. مين صار ثاني؟',S(u,v),'التكبير صار ثاني، فهو على اليسار.','S'),st('2. المصفوفة اللي على اليمين',T(a,b),'التحريك صار أول، فهو على اليمين.','T'),st('3. ادمج: S × T',M,'أول عمودين انسخهم من S. والعمود الأخير: كل حركة في تكبيرها.','M'),st('4. اضرب M بالنقطة',mul(M,P(x,y)),A,'Result')]}},
+()=>{const [x,y]=xy();return{en:`Rotate the point ${pt(x,y)} by 90 degrees in the clockwise direction.`,s:[st('اكتب المصفوفة',CW,'مع الساعة: 1 فوق، والسالب تحت.','R'),st('النقطة النهائية',mul(CW,P(x,y)),'اقلب الرقمين، والسالب على اللي تحت.','Result')]}},
+()=>{const [x,y]=xy(),a=nz(-5,5),b=nz(-5,5);return{en:`Apply the inverse of the translation T${pt(a,b)} to the point ${pt(x,y)}.`,s:[st('اكتب المصفوفة العكسية',T(-a,-b),'اقلب إشارة الاثنين.','Inverse'),st('النقطة النهائية',mul(T(-a,-b),P(x,y)),A,'Result')]}},
+()=>{const [x,y]=xy(),k=R(2,4);return{en:`Apply a shear in the x-direction with shx = ${k} to the point ${pt(x,y)}.`,s:[st('اكتب المصفوفة',[[1,k,0],[0,1,0],[0,0,1]],'الصف الأول، جنب الـ 1.','Shear'),st('النقطة النهائية',P(x+k*y,y),'x زايد حاصل ضرب الرقم في y. و y ما تتغير.','Result')]}},
+()=>{const a=R(1,3),b=R(1,3),x=a+R(1,4),y=b+R(1,4),u=R(2,3),v=R(2,3);return{en:`Scale the point ${pt(x,y)} by S${pt(u,v)} about the fixed point ${pt(a,b)}.`,s:[st('1. ودّها للأصل: اطرح النقطة الثابتة',P(x-a,y-b),'x ناقص x الثابتة، و y ناقص y الثابتة.','To origin'),st('2. كبّر',P((x-a)*u,(y-b)*v),'اضرب.','Scaled'),st('3. رجّعها: اجمع النقطة الثابتة',P((x-a)*u+a,(y-b)*v+b),'زيد اللي طرحته بالخطوة 1.','Result')]}},
+()=>{const a=R(1,3),b=R(1,3),x=a+R(1,4),y=b+R(1,4);return{en:`Rotate the point ${pt(x,y)} by 90 degrees anti-clockwise about the pivot point ${pt(a,b)}.`,s:[st('1. ودّها للأصل: اطرح نقطة الدوران',P(x-a,y-b),'اطرح.','To origin'),st('2. دوّر 90',P(b-y,x-a),'اقلب، ثم سالب على اللي فوق.','Rotated'),st('3. رجّعها: اجمع نقطة الدوران',P(b-y+a,x-a+b),'زيد اللي طرحته بالخطوة 1.','Result')]}},
+()=>{const p=[R(1,5),R(1,5),R(1,5)],d=[nz(-3,4),nz(-3,4),nz(-3,4)],m=[[1,0,0,d[0]],[0,1,0,d[1]],[0,0,1,d[2]],[0,0,0,1]];return{en:`Translate the 3D point ${pt(...p)} by T${pt(...d)} using a homogeneous matrix.`,s:[st('اكتب مصفوفة 4×4',m,'الحركة بالعمود الأخير.','T'),st('النقطة النهائية',mul(m,P(...p)),'اجمع كل واحد مع حقه.','Result')]}},
+()=>{const p=[R(1,5),R(1,5),R(1,5)],k=R(0,2),n=['xy','yz','xz','origin'];const g=[[1,1,-1],[-1,1,1],[1,-1,1]][k];return{en:`Reflect the point ${pt(...p)} about the ${n[k]} plane.`,s:[st('النقطة بعد الانعكاس',P(...p.map((v,i)=>v*g[i])),'الحروف المكتوبة تبقى، والحرف الغايب ياخذ السالب.','Result')]}}].map(q=>q());
+const d1=v=>+v.toFixed(2),col=()=>[R(1,9)/10,R(1,9)/10,R(1,9)/10];
+const COL=()=>{const o=[];for(let i=0;i<2;i++){const a=col(),b=col();o.push({en:`Convert the RGB color ${pt(...a)} to CMY.`,s:[st('C ثم M ثم Y',a.map(v=>[d1(1-v)]),'1 ناقص كل رقم.','CMY')]},{en:`Convert the CMY color ${pt(...b)} to RGB.`,s:[st('R ثم G ثم B',b.map(v=>[d1(1-v)]),'1 ناقص كل رقم.','RGB')]})}
+const e=sh([2,3,4,6,7,8]).slice(0,3).map(v=>v/10),m=e.map(v=>d1(1-v));o.push({en:`For the RGB color ${pt(...e)}, find CMY, then find K.`,s:[st('C ثم M ثم Y',m.map(v=>[v]),'1 ناقص كل رقم.','CMY'),st('كم K؟',[[Math.min(...m)]],'أصغر رقم من الثلاثة.','K')]});
+[[10,8,800,800],[5,4,100,100],[8,5,800,600],[10,5,1000,600]].forEach(([w,h,x,y])=>o.push({en:`A screen is ${w} cm wide and ${h} cm high. It shows ${x} × ${y} pixels. Find the resolution in x, in y, and the aspect ratio.`,s:[st('دقة x: بكسلات العرض مقسومة على العرض',[[x/w]],x+' على '+w,'x'),st('دقة y: بكسلات الارتفاع مقسومة على الارتفاع',[[y/h]],y+' على '+h,'y'),st('Aspect ratio: العمودي فوق دايم',[[d1(y/h/(x/w))]],'دقة y مقسومة على دقة x.','AR')]}));return sh(o)};
+const PR=[['Interpolating','Approximating',['Passes through all control points','Used to digitize drawings','Used to specify animation paths','Example: Hermite'],['Follows the points without passing through all','Used as a design tool to create shapes','Example: Bézier']],
+['Active matrix','Passive matrix',['Each pixel has its own transistor','Brighter and sharper','More complicated and expensive'],['One transistor controls a whole row or column','Simpler and cheaper','Needs less power']],
+['Emissive','Non-emissive',['Converts electrical energy into light','Plasma panel','LED'],['Uses optical effects to convert light from another source','LCD','Needs a backlight']],
+['RGB','CMY',['Additive','Origin is black','Used in displays'],['Subtractive','Origin is white','Used in printers']],
+['HSV','HLS',['Single cone (hexcone)','Pure colors at V = 1','White = (−, 0, 1)'],['Double cone','Pure colors at L = 0.5','White = (−, 1, 0)']]];
+const CMP=()=>sh(PR).flatMap(([a,b,x,y])=>sh([...x.map(t=>[t,0]),...y.map(t=>[t,1])]).map(([t,k])=>({en:t,o:[a,b],k,two:1,cap:'حق مين هالصفة؟'})));
+const tf=(en,k,why='')=>({en,o:['True','False'],k:k?0:1,why,two:1,cap:'صح ولا خطأ؟'}),mc=(en,k,...w)=>{const o=sh([k,...w]);return{en,o,k:o.indexOf(k),cap:'اختر الجواب'}};
+const THE=()=>sh([tf('Geometric transformations are commutative.',0,'الترتيب يفرق.'),tf('Rotation is a rigid body transformation.',1),tf('Scaling is a rigid body transformation.',0,'يغيّر الحجم، فهو مو rigid.'),tf('Shear always distorts the shape of an object.',1),tf('Two successive rotations are additive.',1),tf('Two successive scalings are additive.',0,'ينضربون.'),tf('The inverse of a rotation matrix is its transpose.',1),tf('Scaling about a fixed point requires translation.',1),
+tf('HSV is represented as a double cone.',0,'HSV مخروط واحد، والمزدوج HLS.'),tf('In the YIQ model, the I component represents luminance.',0,'الإضاءة هي Y.'),tf('Raster graphics require a frame buffer.',1),tf('Low persistence needs a higher refresh rate.',1),tf('Zero-order continuity means the first derivatives are equal.',0,'هذا First-order.'),tf('The control graph connects the control points in order.',1),tf("Bresenham's line algorithm uses floating-point arithmetic.",0,'أعداد صحيحة بس.'),
+mc('The frequency at which a picture is redrawn on the screen','Refresh rate','Resolution','Persistence','Dot pitch'),mc('Memory that stores the color value of every pixel','Frame buffer','Shadow mask','Control graph','Electron gun'),mc('The maximum number of points that can be displayed without overlap','Resolution','Refresh rate','Aspect ratio','Persistence'),mc('The time for emitted light to decay to one-tenth of its intensity','Persistence','Refresh rate','Dot pitch','Resolution'),
+mc('The smallest convex set containing all control points','Convex hull','Control graph','Spline','Frame buffer'),mc('Which continuity needs equal second derivatives?','Second-order','Zero-order','First-order','None'),mc('The complementary color of green','Magenta','Cyan','Yellow','Red'),mc('(0, 1, 1) in RGB is','Cyan','Red','Yellow','Magenta'),mc('(0, 1, 1) in CMY is','Red','Cyan','Blue','Green'),mc('Which matrix size is used for 2D homogeneous transformations?','3 × 3','2 × 2','2 × 3','4 × 4'),mc('Which matrix size is used for 3D homogeneous transformations?','4 × 4','3 × 3','3 × 4','2 × 2'),
+mc('In M = R · T, which is applied first?','T','R','Both together','Neither'),mc('Circle symmetry gives how many points from one point?','8','4','2','6'),mc('Which function rotates an object?','glRotatef','glFlush','glPointSize','gluOrtho2D'),mc('Which function defines a 2D viewing region?','gluOrtho2D','glScalef','glBegin','glFlush')]);
+const MIX=()=>{const n=sh(NUM());return[...THE().slice(0,5),...CMP().slice(0,3),...sh(SYM()).slice(0,3),...n.slice(0,3),COL()[0]]};
+const SEC=[['اكتب المصفوفة','بالرموز ومن راسك، 2D و 3D',()=>sh(SYM())],['مسائل كاملة','تحريك وتدوير ودمج، خطوة خطوة',NUM],['المقارنات','وش حق مين؟ خمس مقارنات',CMP],['صح وخطأ واختياري','كل الشباتر',THE],['الألوان والشاشة','تحويل RGB و CMY، وحساب Resolution',COL],['اختبار مخلوط','15 سؤال من كل شي',MIX]];
+let sec=0,qs=[],i=0,q,z=0,v=[],cur=0,bad=[],tries=0,err=false,wrong=[],done=false,best={};try{best=JSON.parse(localStorage.cgexam||'{}')}catch(e){}
+function home(){$('home').hidden=$('intro').hidden=false;$('quiz').hidden=true;$('ti').textContent='زي الاختبار';$('home').innerHTML=SEC.map((x,k)=>`<button data-k="${k}"><span>${x[0]}<small>${x[1]}</small></span><b>${best[k]||''}</b></button>`).join('');scrollTo(0,0)}
+function begin(list){qs=list;i=0;wrong=[];$('home').hidden=$('intro').hidden=true;$('quiz').hidden=false;$('ti').textContent=SEC[sec][0];show();scrollTo(0,0)}
+function show(){q=qs[i];z=0;err=false;done=false;$('old').innerHTML='';$('say').textContent='';$('en').innerHTML=q.en;reset();draw()}
+function reset(){v=[];bad=[];cur=0;tries=0}
+const flat=()=>q.s[z].g.flat().map(String),eq=(a,b)=>a!=null&&a!==''&&(a===b.replace('-','−')||a===b||(!isNaN(parseFloat(b))&&!isNaN(a.replace('−','-'))&&+a.replace('−','-')===+b.replace('−','-')));
+const grid=(g,cell)=>`<div class="m m${g[0].length}" style="grid-template-columns:repeat(${g[0].length},auto)">${g.flat().map(cell).join('')}</div>`;
+function draw(){
+$('num').textContent=`سؤال ${i+1} من ${qs.length}`;const ch=!!q.o;
+$('op').hidden=!ch;$('mx').hidden=ch;$('kb').hidden=$('act').hidden=ch||done;$('nx').hidden=!done;$('nx').textContent=i+1<qs.length?'السؤال التالي':'النتيجة';
+if(ch){$('cap').textContent=q.cap;$('op').className=q.two?'two':'';$('op').innerHTML=q.o.map((o,k)=>`<button data-o="${k}" class="${done?(k==q.k?'ok':k==q.pick?'no':''):''}">${o}</button>`).join('');return}
+const t=q.s[z],n=t.g[0].length,num=!t.pal;
+$('cap').textContent=done?'':t.cap;$('mx').innerHTML=done?'':`<div class="mb"><small>${t.lab}</small>${grid(t.g,(_,k)=>`<button data-c="${k}" aria-label="خانة ${k+1}" class="${bad[k]?'no':''}${k==cur?' on':''}">${v[k]==null||v[k]===''?'':f(v[k])}</button>`)}</div>`;
+$('base').hidden=n<3;$('act').style.gridTemplateColumns=n<3?'1fr':'';$('kb').className=num?'':'t';
+$('kb').innerHTML=(num?[1,2,3,4,5,6,7,8,9,0,'−','.']:t.pal).map(k=>`<button data-t="${k}">${f(k)}</button>`).join('')+`<button data-t="del" aria-label="امسح">⌫</button><button data-t="ok" class="go w">تحقق</button>`;
+}
+function put(k){
+const t=q.s[z],N=flat().length;
+if(k=='ok')return check();
+if(bad[cur]){v[cur]='';bad[cur]=false}
+if(!t.pal){let x=v[cur]??'';if(k=='del')x=x.slice(0,-1);else if(k=='−')x=x[0]=='−'?x.slice(1):'−'+x;else if(x.length<6){if(t.g[0].length>2&&v._b&&v._b[cur]){x='';v._b[cur]=0}x+=k}if(v._b)v._b[cur]=0;v[cur]=x}
+else{if(k=='del')v[cur]='';else{v[cur]=k;for(let j=1;j<N;j++){const c=(cur+j)%N;if(v[c]==null||v[c]===''){cur=c;break}}}}
+draw();
+}
+function check(){
+const e=flat(),b=e.map((x,k)=>!eq(v[k],x)),emp=e.findIndex((_,k)=>v[k]==null||v[k]===''||v[k]=='−');
+if(b.some(Boolean)){if(emp>=0){cur=emp;$('say').textContent='باقي خانات فاضية.';draw();return}bad=b;cur=b.indexOf(true);tries++;err=true;$('say').textContent=q.s[z].hint+(tries>1?' وإذا وقفت اضغط "ورّني الجواب".':'');$('hint').textContent=tries>1?'ورّني الجواب':'ساعدني';draw();return}
+$('old').innerHTML+=`<div class="mb"><small>${q.s[z].lab}</small>${grid(q.s[z].g,x=>`<b>${f(x)}</b>`)}</div>`;$('hint').textContent='ساعدني';
+if(z+1<q.s.length){z++;reset();$('say').textContent='صح! كمّل الخطوة الجاية.';draw()}else fin(!err,err?'خلصتها. بنرجع لها بالأخير.':'صح عليك!');
+}
+function fin(ok,t){done=true;if(!ok)wrong.push(q);$('say').textContent=t;draw()}
+$('kb').onclick=e=>{const b=e.target.closest('[data-t]');if(b)put(b.dataset.t)};
+$('mx').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cur=+b.dataset.c;draw()}};
+$('op').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||done)return;q.pick=+b.dataset.o;const ok=q.pick==q.k;fin(ok,(ok?'صح! ':'لا. الجواب بالأخضر. ')+(q.why||''))};
+$('base').onclick=()=>{const g=q.s[z].g,n=g[0].length;v=g.flat().map((_,k)=>Math.floor(k/n)==k%n?'1':'0');v._b=v.map(()=>1);bad=[];cur=n-1;$('say').textContent='الحين غيّر الخانات اللي تحتاج بس.';draw()};
+$('hint').onclick=()=>{if(tries>1){v=flat().map(x=>x.replace('-','−'));bad=[];err=true;$('say').textContent='شوفه زين، ثم اضغط تحقق.';draw()}else{$('say').textContent=q.s[z].hint}};
+$('nx').onclick=()=>{if(i+1<qs.length){i++;show();return}
+const g=qs.length-wrong.length;if(!qs.again)best[sec]=g+' / '+qs.length;try{localStorage.cgexam=JSON.stringify(best)}catch(e){}
+$('num').textContent='خلصت';$('en').textContent=g+' / '+qs.length;$('old').innerHTML='';$('cap').textContent=wrong.length?'باقي '+wrong.length+' تحتاج تعيدها':'ولا غلطة!';$('say').textContent='';$('mx').innerHTML='';$('nx').hidden=true;$('op').hidden=false;$('op').className='';$('op').innerHTML=(wrong.length?'<button class="go" id="rw">أعد اللي غلطت فيها</button>':'')+'<button id="hm">الأقسام</button>';
+if(wrong.length)$('rw').onclick=()=>{const w=wrong;w.again=true;begin(w)};$('hm').onclick=home};
+$('home').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sec=+b.dataset.k;begin(SEC[sec][2]())}};$('back').onclick=home;
+self.__t=()=>({i,z,n:qs.length,done,q,flat:q.o?null:flat(),pal:!q.o&&!!q.s[z].pal});home();
+}</script></body></html>
